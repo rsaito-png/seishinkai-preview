@@ -1,0 +1,34 @@
+/* 事業ページ中ほど・末尾の電話／問合せボタン（案・cta-proposal-local） */
+.cta-inline{
+  --ci-ink:#1e293b; --ci-line:#e2e8f0; --ci-accent:#2e7d32;
+  box-sizing:border-box;
+  width:100%; max-width:440px;
+  margin:36px auto; padding:0 20px;
+  text-align:center;
+}
+.cta-inline *,.cta-inline *::before,.cta-inline *::after{box-sizing:border-box}
+.cta-inline .ci-row{display:flex;gap:12px}
+.cta-inline .ci-row a{
+  flex:1 1 0; min-width:0; min-height:56px;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:12px; font-weight:700; font-size:16px; line-height:1.2;
+  text-decoration:none!important; letter-spacing:.02em;
+  -webkit-tap-highlight-color:transparent;
+}
+.cta-inline .ci-tel{background:#fff;color:var(--ci-ink);border:1.5px solid var(--ci-line)}
+.cta-inline .ci-form{background:var(--ci-accent);color:#fff;border:1.5px solid var(--ci-accent)}
+.cta-inline .ci-row a svg{width:20px;height:20px;flex:none}
+.cta-inline .ci-num{
+  display:inline-block; margin-top:12px;
+  font-size:20px; font-weight:700; letter-spacing:.05em;
+  color:var(--ci-ink); text-decoration:none!important;
+}
+/* ページごとの色合わせ */
+.cta-inline--chamu{--ci-ink:#2c2523;--ci-line:#dcd4cc;--ci-accent:#c4783c}
+.cta-inline--leo{--ci-ink:#1f2d26;--ci-line:#cbd5e1;--ci-accent:#2e7d5b}
+.cta-inline--ryo{--ci-ink:#221910;--ci-line:#e4d8c8;--ci-accent:#2e7d32}
+.cta-inline--kin{--ci-ink:#3c3546;--ci-line:#8a7d96;--ci-accent:#2e7d32;margin:28px auto 8px;padding:0}
+body.page-kintoun .menu .cta-inline .ci-row a{color:#3c3546}
+body.page-kintoun .menu .cta-inline .ci-row a.ci-form{color:#fff}
+/* 末尾（本文の最後、フッター直前） */
+.cta-inline--end{margin:40px auto 48px;max-width:480px}
