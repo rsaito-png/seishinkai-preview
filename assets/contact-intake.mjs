@@ -43,20 +43,62 @@ function readConfig() {
   return { enabled: cfg.enabled === true && endpoint.startsWith("https://"), endpoint };
 }
 
+// Page memory mirrors sessionStorage, so a browser that blocks or drops it
+// (private mode, embedded browsers) still keeps the open time and the key.
+const memoryStore = new Map();
+
 function storageKey(name) {
   try {
-    return window.sessionStorage.getItem(name);
+    const stored = window.sessionStorage.getItem(name);
+    if (stored != null && stored !== "") return stored;
   } catch {
-    return null;
+    /* fall back to page memory */
   }
+  return memoryStore.has(name) ? memoryStore.get(name) : null;
 }
 
 function storageSet(name, value) {
+  memoryStore.set(name, String(value));
   try {
     window.sessionStorage.setItem(name, value);
   } catch {
-    /* private mode still submits with an in-memory key */
+    /* private mode still submits with the in-memory value */
   }
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Reason codes only. Never include what the visitor typed.
+const BLOCK_REASONS = new Set([
+  "stopped",
+  "validation",
+  "honeypot",
+  "too_fast",
+  "network_error",
+  "server_error",
+  "rate_limited",
+  "rejected",
+]);
+
+function trackBlocked(reason) {
+  try {
+    if (!BLOCK_REASONS.has(reason)) return;
+    const gtag = typeof window !== "undefined" ? window.gtag : undefined;
+    if (typeof gtag !== "function") return;
+    gtag("event", "contact_form_blocked", { reason, form_id: "contact-intake", business: "contact" });
+  } catch {
+    /* analytics must never break the form */
+  }
+}
+
+function serverReason(status, body) {
+  const code = body && body.code;
+  if (code === "rate_limited") return "rate_limited";
+  if (code === "not_configured") return "stopped";
+  if (code === "invalid") return "validation";
+  if (code === "rejected") return "rejected";
+  if (code === "persist" || status >= 500) return "server_error";
+  return "rejected";
 }
 
 const SERVICE_FROM_QUERY = {
@@ -92,8 +134,12 @@ export function installContactIntake(doc = document) {
   let idem = storageKey("seishinkai-contact-idem") || crypto.randomUUID();
   storageSet("seishinkai-contact-idem", idem);
   const openedPrev = Number(storageKey("seishinkai-contact-opened"));
-  if (!openedPrev || Date.now() - openedPrev < 0 || Date.now() - openedPrev > 24 * 60 * 60 * 1000) {
-    storageSet("seishinkai-contact-opened", String(Date.now()));
+  let openedAt;
+  if (!openedPrev || Date.now() - openedPrev < 0 || Date.now() - openedPrev > DAY_MS) {
+    openedAt = Date.now();
+    storageSet("seishinkai-contact-opened", String(openedAt));
+  } else {
+    openedAt = openedPrev;
   }
 
   function setError(text) {
@@ -105,6 +151,7 @@ export function installContactIntake(doc = document) {
     if (sending) return;
     const cfg = readConfig();
     if (!cfg.enabled) {
+      trackBlocked("stopped");
       if (status) status.textContent = COPY.stopped + "お電話 059-315-0697 をご利用ください。";
       if (button) button.disabled = true;
       return;
@@ -115,17 +162,22 @@ export function installContactIntake(doc = document) {
       name: String(data.get("name") || ""),
       email: String(data.get("email") || ""),
       body: String(data.get("body") || ""),
-      company_url: String(data.get("company_url") || ""),
+      // The trap field is named so autofill does not treat it as a company or URL.
+      // company_url stays as a fallback for a page cached before the rename.
+      company_url: String(data.get("leave_blank_hp") || data.get("company_url") || ""),
       idempotency_key: idem,
-      opened_at: Number(storageKey("seishinkai-contact-opened") || Date.now()),
+      opened_at: openedAt,
       attribution: typeof globalThis.attributionPayload === "function" ? globalThis.attributionPayload(location.pathname) : undefined,
     };
     const validated = validateIntake(input);
     if (!validated.ok) {
+      if (validated.spam) trackBlocked("honeypot");
+      else trackBlocked("validation");
       setError(validated.spam ? COPY.rejected : fieldMessage(validated.errors));
       return;
     }
     if (dwellErrorSafe(input.opened_at)) {
+      trackBlocked("too_fast");
       setError(COPY.rejected);
       return;
     }
@@ -144,6 +196,7 @@ export function installContactIntake(doc = document) {
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || body.ok !== true) {
+        trackBlocked(serverReason(response.status, body));
         setError(messageFor(body));
         if (status) status.textContent = "";
         return;
@@ -164,6 +217,7 @@ export function installContactIntake(doc = document) {
         storageSet("seishinkai-contact-idem", idem);
       }
     } catch {
+      trackBlocked("network_error");
       setError(COPY.network);
     } finally {
       sending = false;
