@@ -88,7 +88,7 @@ SVCS=[ # key,name,url,cat,line,thumb
 ('assess','発達検査','leo/assessment/','WISC-V・新版K式','特性を数値で掴み、支援に直結させます。',None),
 ('employment','雇用定着サポート','business/employment/','専任担当による職場定着','メンタル不調・発達特性のある社員に専任の担当者をつけます。',None),
 ('stress','ストレスチェック','business/stress-check/','アドラー心理学×ラインケア','実施して終わらせず、組織を変える材料にします。',None),
-('agent','エージェントコンサル','business/agent-consulting/','AIエージェント導入','Grok Botを、事業所の職員にします。',None),
+('agent','エージェントコンサル','business/agent-consulting/','AIエージェント導入','データが外に出ない、福祉事業所向けのローカルAI導入を支援します。',None),
 ('sct','実施者養成研修','business/stress-check-training/','ストレスチェック実施者養成研修','歯科医師・看護師・精神保健福祉士・公認心理師の方のための実施者養成研修です。',None),
 ('training','研修','business/training/','児童指導員研修・合気道護身術','児童指導員研修と、合気道護身術の安全確保講習を行います。',None)]
 def _docmeta(url):
@@ -155,7 +155,7 @@ def P(t): return f'<span class="ph">要確認：{t}</span>'
 PH=set()
 def ph(t): PH.add(t); return P(t)
 
-_NO_SUB_LAYOUT = {'', 'leo/', 'chamu/', 'leo/assessment/', 'ryozanpaku/', 'kintoun/', 'business/stress-check-training/'}
+_NO_SUB_LAYOUT = {'', 'leo/', 'chamu/', 'leo/assessment/', 'ryozanpaku/', 'kintoun/', 'business/stress-check-training/', 'business/agent-consulting/'}
 def head(rel,title,desc,path,ld=None,extra='',body_class='',aud=None):
     body_class=join_cls(body_class, aud_class(path, aud))
     key = path if path.endswith('/') or path in ('', '404.html') else path + '/'
@@ -269,9 +269,10 @@ SEO={
 }
 def under_construction(path):
     """企業・支援機関（/business/）は公開準備が整うまで工事中。戻すときは False を返す。
-    実施者養成研修だけは公開ページとして出す。"""
+    実施者養成研修とAIエージェントコンサル（ローカルAI導入支援パッケージ）は公開ページとして出す。"""
     p=(path or '').strip().strip('/')
     if p=='business/stress-check-training': return False
+    if p=='business/agent-consulting': return False
     return p=='business' or p.startswith('business/')
 def construction_page(path, name):
     """ヘッダー／フッターはそのまま、本文だけ工事中にする。文言とレイアウトは全ページ共通。"""
@@ -335,6 +336,23 @@ def _sct_parts(fragment):
 def _sct_bits(fragment):
     return ''.join(f'<p>{p}</p>' for p in _sct_parts(fragment))
 
+
+def agent_consulting_page(d, rel, ld):
+    """AIエージェントコンサル。AI道場 雷電庵スライド資料のテイストで組む「福祉事業所向け ローカルAI導入支援パッケージ」。
+    本文は _src/agent_consulting/main.html、専用CSSは _src/agent_consulting/page.css。画像は img/dojo/。"""
+    base=os.path.join(os.path.dirname(os.path.abspath(__file__)),'agent_consulting')
+    css=open(os.path.join(base,'page.css'),encoding='utf-8').read()
+    main=open(os.path.join(base,'main.html'),encoding='utf-8').read()
+    title='福祉事業所向け ローカルAI導入支援パッケージ｜AIエージェントコンサル｜星心会'
+    desc='福祉事業所向けのローカルAI導入支援パッケージです。事業所内のパソコンだけで処理が完結し、データが外に出ません。選べる3プラン（30万円／50万円／100万円・税別）。パソコン本体は別途ご購入いただきます。'
+    _svc=dict(service_node(d,'business/agent-consulting/'),name='福祉事業所向け ローカルAI導入支援パッケージ',description=desc)
+    ld=[_svc]
+    o=head(rel,title,desc,'business/agent-consulting/',ld,aud='partners')+header(rel)
+    o=o.replace('family=Noto+Sans+JP:wght@400;500;600','family=Noto+Sans+JP:wght@400;500;700',1)
+    o=o.replace('</head>','<style>\n'+css+'\n</style>\n</head>',1)
+    o=_re.sub(r'<body class="([^"]*)">', lambda m: '<body class="'+join_cls(m.group(1).replace('sub-layout','').strip(),'dj-page')+'">', o, count=1)
+    o+=main+footer(rel)
+    write('business/agent-consulting/',o)
 def sct_page(d, rel, ld):
     """実施者養成研修。相談のイラストと、その部屋の黄・赤で組む。"""
     style='''<style>
@@ -772,6 +790,8 @@ def service_page(d):
         kokyu_page(d, rel, [service_node(d,path)]); return
     if path=='business/stress-check-training/':
         sct_page(d, rel, ld); return
+    if path=='business/agent-consulting/':
+        agent_consulting_page(d, rel, ld); return
     if path=='chamu/':
         # 茶夢は承認済みの手置き HTML を正とする
         if os.path.isfile(os.path.join(OUT,'chamu','index.html')): return
@@ -1730,7 +1750,7 @@ def faqb(rel):
     o='<section class="blk"><ul class="lst" style="margin-bottom:24px">'+''.join(f'<li><a href="#{k}"><span>{t}</span></a></li>' for t,k,_ in FAQ_CATS)+'</ul>'
     for t,k,l in FAQ_CATS:
         o+=f'<h2 id="{k}" style="font-size:20px;margin:40px 0 12px;letter-spacing:.08em">{t}</h2>'+''.join(f'<h3 style="font-size:16px;margin:22px 0 6px">{q}</h3><p>{a.replace("{r}",rel)}</p>' for q,a in l)
-    return o+'<p style="margin-top:30px;font-size:14px">事業ごとの質問は各ページにあります。</p><ul class="lst" style="margin-top:10px">'+''.join(f'<li><a href="{rel}{s[2]}#faq"><span>{s[1]}</span></a></li>' for s in SVCS if not under_construction(s[2]))+'</ul></section>'
+    return o+'<p style="margin-top:30px;font-size:14px">事業ごとの質問は各ページにあります。</p><ul class="lst" style="margin-top:10px">'+''.join(f'<li><a href="{rel}{s[2]}#faq"><span>{s[1]}</span></a></li>' for s in SVCS if not under_construction(s[2]) and s[2]!='business/agent-consulting/')+'</ul></section>'
 simple_page('faq/','よくある質問｜費用・診断・受給者証・事業別｜星心会','星心会のよくある質問を、全体・子ども・働く・住まい・環境調整の事業別にまとめています。費用、診断の有無、受給者証の申請先、名古屋からのアクセスなど。',"よくある質問",'FAQ',faqb,ld=[faq_ld(FAQ_ALL)])
 
 
