@@ -25,7 +25,7 @@
 - [雇用定着サポート](https://psr-seishinkai.org/business/employment/): 専任担当による職場定着。メンタルヘルスの実務家が、社員一人ひとりを担当します。
 - [ストレスチェック](https://psr-seishinkai.org/business/stress-check/): アドラー心理学×ラインケア。アドラー心理学 × ラインケア支援です。
 - [ストレスチェック実施者養成研修](https://psr-seishinkai.org/business/stress-check-training/): ストレスチェック実施者養成研修。歯科医師・看護師・精神保健福祉士・公認心理師の方が対象です。
-- [エージェントコンサル](https://psr-seishinkai.org/business/agent-consulting/): AIエージェント導入。データが外に出ない、福祉事業所向けのローカルAI導入を支援します。
+- [エージェントコンサル](https://psr-seishinkai.org/business/agent-consulting/): AIエージェント導入。チャットで頼むと、書類と広報を仕上げて戻します。
 - [研修](https://psr-seishinkai.org/business/training/): 児童指導員研修・合気道護身術。オーダーメイドで、土日に開催します。
 - [オンライン呼吸法教室](https://psr-seishinkai.org/kokyu/): オンライン｜毎週火曜。毎週火曜 9:30〜10:00。同じ流れで参加する30分です。
 
