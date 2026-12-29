@@ -442,6 +442,70 @@ a { text-decoration: none; color: inherit; }
   border-radius: 4px;
   margin-bottom: 6px;
 }
+.sc .ct.is-accent, .lc .ct.is-accent {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+.lc.is-prep {
+  background: #f9fbfb;
+  border-style: dashed;
+}
+.lc.is-prep .ct {
+  color: var(--text-soft);
+  background: #eef2f3;
+}
+.prep-note {
+  margin: 28px 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.prep-note::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.news-strip {
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+}
+.news-strip .in {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  font-size: 13.5px;
+}
+.news-strip .tag {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.news-strip a.item {
+  color: var(--text-main);
+  font-weight: 500;
+}
+.news-strip a.item:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.news-strip a.all {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
 .lc .nm {
   font-size: 16px;
   font-weight: 700;
@@ -837,6 +901,14 @@ body.open .drawer { display: block; }
   <p class="acc">名古屋西ICから車で約30分 ／ 三岐線 山城駅から徒歩5分 ／ 四日市駅から三岐バス「団地下」</p>
 </section>
 
+<div class="news-strip">
+  <div class="in">
+    <span class="tag">お知らせ</span>
+    <a class="item" href="business/agent-consulting/">2026.12.29　福祉事業所向け「ローカルAI導入支援」ページを見やすく刷新しました</a>
+    <a class="all" href="news/">一覧を見る →</a>
+  </div>
+</div>
+
 <section class="blk" id="entry">
   <div class="h">
     <span class="en">ENTRY</span>
@@ -869,7 +941,7 @@ body.open .drawer { display: block; }
     <a class="sc" href="ryozanpaku/">
       <div class="th" style="background-image:url(https://psr-seishinkai.org/img/homemeal.jpg)"></div>
       <div class="bd">
-        <span class="ct">メンタルピアレジデンス</span>
+        <span class="ct">住まい・受給者証不要</span>
         <p class="nm">自立支援寮 梁山泊</p>
         <p class="ln">就労できる人の住まい。全国から入居できます。就職活動の拠点にも。</p>
       </div>
@@ -877,7 +949,7 @@ body.open .drawer { display: block; }
     <a class="sc" href="kokyu/">
       <div class="th t" style="background:#e8f4f5;color:#144e54;font-weight:700;font-size:15px;line-height:1.35;text-align:center">火曜<br>9:30</div>
       <div class="bd">
-        <span class="ct">オンライン・サークル</span>
+        <span class="ct">オンライン・受給者証不要</span>
         <p class="nm">オンライン呼吸法教室</p>
         <p class="ln">毎週火曜 9:30〜10:00。カメラはオフでも参加できます。</p>
       </div>
@@ -895,7 +967,7 @@ body.open .drawer { display: block; }
     <a class="sc" href="kintoun/">
       <div class="th t"><img src="https://psr-seishinkai.org/img/kintoun-logo.png" alt="金斗雲 ロゴ"></div>
       <div class="bd">
-        <span class="ct">訪問・アウトリーチ</span>
+        <span class="ct">訪問・受給者証対応</span>
         <p class="nm">アウトリーチ 金斗雲</p>
         <p class="ln">家から出られない、窓口まで行くのが難しい方へ直接訪問します。</p>
       </div>
@@ -903,7 +975,7 @@ body.open .drawer { display: block; }
     <a class="sc" href="chamu/">
       <div class="th" style="background-image:url(https://psr-seishinkai.org/img/counter.jpg)"></div>
       <div class="bd">
-        <span class="ct">日中の居場所</span>
+        <span class="ct">日中の居場所・受給者証対応</span>
         <p class="nm">生活介護事業所 茶夢</p>
         <p class="ln">料理・喫茶・読書・アートなどを通じて、静かに穏やかに過ごします。</p>
       </div>
@@ -921,7 +993,7 @@ body.open .drawer { display: block; }
     <a class="sc" href="leo/">
       <div class="th" style="background-image:url(https://psr-seishinkai.org/img/panda.jpg)"></div>
       <div class="bd">
-        <span class="ct">子どもの情緒</span>
+        <span class="ct">子どもの情緒・受給者証対応</span>
         <p class="nm">児発・放デイ レオ</p>
         <p class="ln">すべての基礎となる「情緒」の安定を丁寧に図ります。</p>
       </div>
@@ -929,13 +1001,13 @@ body.open .drawer { display: block; }
     <a class="sc" href="leo/parent-training/">
       <div class="th" style="background-image:url(https://psr-seishinkai.org/img/pt-classroom.jpg)"></div>
       <div class="bd">
-        <span class="ct">保護者向けプログラム</span>
+        <span class="ct">保護者向け・受給者証不要</span>
         <p class="nm">ペアレントトレーニング</p>
         <p class="ln">アドラー心理学に基づく親御さんのための伴走支援講座です。</p>
       </div>
     </a>
     <a class="lc" href="leo/assessment/">
-      <span class="ct">WISC-V・新版K式</span>
+      <span class="ct">WISC-V・新版K式・受給者証不要</span>
       <p class="nm">発達検査</p>
       <p class="ln">検査して点数を出すだけで終わりにせず、その後の生活環境につなげます。</p>
     </a>
@@ -946,42 +1018,45 @@ body.open .drawer { display: block; }
   <div class="h">
     <span class="en">FOR PARTNERS</span>
     <h2>企業・支援機関</h2>
-    <p>職場におけるメンタルヘルス対策や障害者雇用定着の支援を行います。</p>
+    <p>職場におけるメンタルヘルス対策や、福祉事業所の業務支援を行います。</p>
   </div>
   <div class="cards">
-    <a class="lc" href="business/employment/">
-      <span class="ct">職場定着支援</span>
-      <p class="nm">雇用定着サポート</p>
-      <p class="ln">メンタルヘルスの実務家が、社員一人ひとりを継続的に担当します。</p>
-    </a>
-    <a class="lc" href="business/stress-check/">
-      <span class="ct">アドラー心理学×ラインケア</span>
-      <p class="nm">ストレスチェック</p>
-      <p class="ln">形骸化させず、組織のメンタルヘルス改善に直結させるラインケア。</p>
-    </a>
-    <a class="lc" href="business/stress-check-training/">
-      <span class="ct">法定研修</span>
-      <p class="nm">ストレスチェック実施者養成研修</p>
-      <p class="ln">歯科医師・看護師・精神保健福祉士・公認心理師の方が対象です。</p>
-    </a>
     <a class="lc" href="business/agent-consulting/">
-      <span class="ct">AIエージェント導入</span>
+      <span class="ct is-accent">公開中・AIエージェント導入</span>
       <p class="nm">AIエージェントコンサル</p>
       <p class="ln">データが外に出ない、福祉事業所向けのローカルAI導入を支援します。</p>
     </a>
-    <a class="lc" href="business/training/">
-      <span class="ct">福祉職員研修・合気道護身術</span>
-      <p class="nm">研修</p>
-      <p class="ln">施設や企業の課題に合わせたオーダーメイド研修を実施します。</p>
+    <a class="lc" href="business/stress-check-training/">
+      <span class="ct is-accent">受付中・オンライン完結</span>
+      <p class="nm">ストレスチェック実施者養成研修</p>
+      <p class="ln">歯科医師・看護師・精神保健福祉士・公認心理師の方が対象です。</p>
     </a>
     <a class="lc" href="kokyu/">
-      <span class="ct">社員向け・オンライン</span>
+      <span class="ct">受付中・法人契約可</span>
       <p class="nm">オンライン呼吸法教室</p>
       <p class="ln">毎週火曜 9:30〜10:00。就業時間内の30分です。法人契約はご相談ください。</p>
     </a>
   </div>
+  <p class="prep-note">以下はWebページ準備中です（個別のご相談は電話・フォームで受け付けています）</p>
+  <div class="cards">
+    <a class="lc is-prep" href="business/employment/">
+      <span class="ct">準備中・ご相談可</span>
+      <p class="nm">雇用定着サポート</p>
+      <p class="ln">メンタルヘルスの実務家が、社員一人ひとりを継続的に担当します。</p>
+    </a>
+    <a class="lc is-prep" href="business/stress-check/">
+      <span class="ct">準備中・ご相談可</span>
+      <p class="nm">ストレスチェック</p>
+      <p class="ln">形骸化させず、組織のメンタルヘルス改善に直結させるラインケア。</p>
+    </a>
+    <a class="lc is-prep" href="business/training/">
+      <span class="ct">準備中・ご相談可</span>
+      <p class="nm">研修</p>
+      <p class="ln">施設や企業の課題に合わせたオーダーメイド研修を実施します。</p>
+    </a>
+  </div>
   <div class="btn-wrap">
-    <a class="btn" href="business/">企業・支援機関向けページへ →</a>
+    <a class="btn" href="contact/">企業・法人向けのご相談はこちら →</a>
   </div>
 </section>
 

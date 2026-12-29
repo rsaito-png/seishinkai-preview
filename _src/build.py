@@ -189,7 +189,7 @@ def head(rel,title,desc,path,ld=None,extra='',body_class='',aud=None):
 <link rel="icon" href="{rel}img/favicon.svg" type="image/svg+xml"><link rel="icon" href="{rel}img/favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{rel}img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{rel}assets/site.css?v=20261122b">{extra}
+<link rel="stylesheet" href="{rel}assets/site.css?v=20261229a">{extra}
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script>
 {ga_snippet(path)}
 </head>
@@ -1749,7 +1749,7 @@ FAQ_ALL=[(q,a.replace('{r}','')) for _,_,l in FAQ_CATS for q,a in l]
 def faqb(rel):
     o='<section class="blk"><ul class="lst" style="margin-bottom:24px">'+''.join(f'<li><a href="#{k}"><span>{t}</span></a></li>' for t,k,_ in FAQ_CATS)+'</ul>'
     for t,k,l in FAQ_CATS:
-        o+=f'<h2 id="{k}" style="font-size:20px;margin:40px 0 12px;letter-spacing:.08em">{t}</h2>'+''.join(f'<h3 style="font-size:16px;margin:22px 0 6px">{q}</h3><p>{a.replace("{r}",rel)}</p>' for q,a in l)
+        o+=f'<h2 id="{k}" style="font-size:20px;margin:40px 0 12px;letter-spacing:.08em">{t}</h2>'+''.join(f'<div class="faq-q"><h3>{q}</h3><p>{a.replace("{r}",rel)}</p></div>' for q,a in l)
     return o+'<p style="margin-top:30px;font-size:14px">事業ごとの質問は各ページにあります。</p><ul class="lst" style="margin-top:10px">'+''.join(f'<li><a href="{rel}{s[2]}#faq"><span>{s[1]}</span></a></li>' for s in SVCS if not under_construction(s[2]) and s[2]!='business/agent-consulting/')+'</ul></section>'
 simple_page('faq/','よくある質問｜費用・診断・受給者証・事業別｜星心会','星心会のよくある質問を、全体・子ども・働く・住まい・環境調整の事業別にまとめています。費用、診断の有無、受給者証の申請先、名古屋からのアクセスなど。',"よくある質問",'FAQ',faqb,ld=[faq_ld(FAQ_ALL)])
 
@@ -1797,8 +1797,12 @@ def guide(rel):
 <div class="help">手続きがわからないときは、電話または問合せフォームへご連絡ください。<br><a href="tel:0593150697">本部 059-315-0697</a><a href="tel:07069670011">レオ 070-6967-0011</a><a href="{rel}contact/">問合せフォーム</a></div>
 </div>"""
 simple_page('guide/jukyushasho/','受給者証ガイド｜子ども・大人の申請窓口（四日市市・菰野町）｜星心会','福祉サービスに必要な受給者証を図解。18歳未満は通所受給者証、18歳以上は障害福祉サービス受給者証。四日市市・菰野町の窓口と流れ、星心会のどの事業所で使えるかをまとめました。','受給者証ガイド','GUIDE',guide)
-NEWS=[('2026-11-04','受給者証ガイドを公開しました','guide','児童発達支援・放課後等デイサービスを使うための通所受給者証について、四日市市・菰野町の窓口と流れをまとめたページを公開しました。','guide/jukyushasho/')]
-def news(rel): return '<section class="blk wide">'+''.join(f'<article id="{k}" style="margin:0 0 40px"><p style="font-size:13px;opacity:.7">{d}</p><h2 style="font-size:20px;margin:4px 0 10px">{t}</h2><p>{b}</p><p><a href="{rel}{u}" style="display:inline;color:var(--hi)">詳しく見る →</a></p></article>' for d,t,k,b,u in NEWS)+'</section>'
+NEWS=[
+    ('2026-12-29','福祉事業所向け「ローカルAI導入支援」ページを刷新しました','agent-consulting','データが外に出ないローカルAI導入支援（AIエージェントコンサル）のページを、見やすく読みやすい配色に刷新しました。','business/agent-consulting/'),
+    ('2026-12-29','ストレスチェック実施者養成研修（オンライン完結）を公開しています','stress-check-training','歯科医師・看護師・精神保健福祉士・公認心理師の方を対象とした、1日1科目・オンライン完結の研修をご案内しています。','business/stress-check-training/'),
+    ('2026-11-04','受給者証ガイドを公開しました','guide','児童発達支援・放課後等デイサービスを使うための通所受給者証について、四日市市・菰野町の窓口と流れをまとめたページを公開しました。','guide/jukyushasho/'),
+]
+def news(rel): return '<section class="blk wide">'+''.join(f'<article class="news-card" id="{k}"><span class="ndate">{d}</span><h2>{t}</h2><p>{b}</p><p style="margin-top:10px"><a href="{rel}{u}" style="display:inline;color:var(--hi);font-weight:600">詳しく見る →</a></p></article>' for d,t,k,b,u in NEWS)+'</section>'
 simple_page('news/','お知らせ｜星心会（三重県四日市市）','星心会からのお知らせです。','お知らせ','NEWS',news,ld=[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"url":BASE+"/news/#"+k} for i,(d,t,k,b,u) in enumerate(NEWS)]}])
 def nagoya(rel): return f'''<section class="blk wide prose"><p>星心会の本部（三重県四日市市山城町59-4）は、名古屋から車で約30分です。名古屋にお住まいの方の相談も受け付けています。</p>
 <h2 style="font-size:20px;margin:30px 0 10px">車で</h2><p>名古屋西ICから約30分です。</p>
@@ -1852,7 +1856,7 @@ document.addEventListener('submit', function (e) {
 '''
     o=o.replace('<!-- Google tag (gtag.js) -->', stopper+'<!-- Google tag (gtag.js) -->', 1)
     o=o.replace(f'<script src="{rel}assets/site.js"></script>', f'<script src="{rel}assets/contact-config.js"></script>\n<script type="module" src="{rel}assets/contact-intake.mjs"></script>\n<script src="{rel}assets/site.js"></script>', 1)
-    o=o.replace(f'href="{rel}assets/site.css?v=20261122b"', f'href="{rel}assets/site.css?v=20261122b"', 1)
+    o=o.replace(f'href="{rel}assets/site.css?v=20261229a"', f'href="{rel}assets/site.css?v=20261229a"', 1)
     open(fp,'w',encoding='utf-8').write(o)
 _finish_contact_page()
 

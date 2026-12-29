@@ -200,7 +200,7 @@ section.blk { padding: 80px 24px; max-width: 1080px; margin: 0 auto; }
 /* Restored subpage layout from 2f446d2 (v=20261102e).
    Scoped to body.sub-layout so the top page and hand-placed pages
    (レオ, 茶夢, leo/assessment, 梁山泊, 金斗雲) are unchanged. */
-body.sub-layout { --sub-accent: #1f2937; }
+body.sub-layout { --sub-accent: #2e7d32; }
 
 body.sub-layout .hero .hin h1,
 body.sub-layout .hero .hin h1.long {
@@ -335,4 +335,49 @@ body.sub-layout section.blk:has(.cards) :is(.h p, .prose, .prose p) { max-width:
   body.sub-layout .wide .h { margin: 0; }
   body.sub-layout section.blk.wide .h p { max-width: 16em; }
   body.sub-layout section.blk.wide > :not(.h) { max-width: 800px; }
+}
+
+/* 共通情報ページ（お知らせ・FAQ・法人・アクセス）のカードとメリハリ */
+body.sub-layout .news-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--hi);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+body.sub-layout .news-card .ndate {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hi);
+  background: #edf7ed;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+}
+body.sub-layout .news-card h2 {
+  font-size: 20px !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 4px 0 10px !important;
+}
+body.sub-layout .faq-q {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 14px 0;
+  box-shadow: var(--shadow-sm);
+}
+body.sub-layout .faq-q h3 {
+  font-size: 16px;
+  color: #14532d;
+  margin: 0 0 8px !important;
+  border: none !important;
+  padding: 0 !important;
+}
+body.sub-layout .faq-q p {
+  margin: 0 !important;
 }
