@@ -198,7 +198,7 @@ def head(rel,title,desc,path,ld=None,extra='',body_class='',aud=None):
 def sns_html(labels=False):
     return '<div class="sns">'+''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON[n]}{(" "+n) if labels else ""}</a>' for n,u in SNS)+'</div>'
 def _navlabs():
-    d=['ご本人','ご家族','保護者','企業・支援機関','アクセス','問合せフォーム']
+    d=['ご本人','ご家族','お子さま','企業・支援機関','アクセス','問合せフォーム']
     v=CHROME.get('top') or []
     return [(v[i] if i<len(v) and v[i] else d[i]) for i in range(6)]
 def _infolinks(key,default):
