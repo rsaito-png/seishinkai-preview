@@ -343,10 +343,19 @@ def agent_consulting_page(d, rel, ld):
     base=os.path.join(os.path.dirname(os.path.abspath(__file__)),'agent_consulting')
     css=open(os.path.join(base,'page.css'),encoding='utf-8').read()
     main=open(os.path.join(base,'main.html'),encoding='utf-8').read()
-    title='福祉事業所向け ローカルAI導入支援パッケージ｜AIエージェントコンサル｜星心会'
-    desc='福祉事業所向けのローカルAI導入支援パッケージです。事業所内のパソコンだけで処理が完結し、データが外に出ません。選べる3プラン（30万円／50万円／100万円・税別）。パソコン本体は別途ご購入いただきます。'
-    _svc=dict(service_node(d,'business/agent-consulting/'),name='福祉事業所向け ローカルAI導入支援パッケージ',description=desc)
+    title='【全国対応】福祉事業所向け ローカルAI導入支援｜AIエージェントコンサル｜星心会'
+    desc='日本全国へ出張・オンライン対応（月10社限定）。データが外に出ない福祉事業所向けローカルAI導入支援パッケージ。現役の障害福祉法人が約60業務を自動化した仕組みをそのまま導入。30万円／50万円／100万円（税別・PC別途ご用意）。補助金活用相談可。'
+    _plain=lambda v: html.unescape(_re.sub('<[^>]+>','',v)).strip()
+    _plans=[(label,_plain(name)) for label,name in _re.findall(r'<p class="pn"><span class="pl">(梅|竹|松)</span>(.*?)</p>',main,_re.S)]
+    assert [label for label,_ in _plans]==['梅','竹','松']
+    _svc=dict(service_node(d,'business/agent-consulting/'),name='福祉事業所向け ローカルAI導入支援パッケージ',description=desc,
+        areaServed={'@type':'Country','name':'日本'},
+        offers=[{'@type':'Offer','name':label+' '+name,'price':price,'priceCurrency':'JPY',
+                 'description':'税別・PC別途ご用意'} for (label,name),price in zip(_plans,[300000,500000,1000000])])
+    _faq_html=_re.search(r'<div class="dj-faq">(.*?)</div>',main,_re.S)
+    _faq=[(_plain(q),_plain(a)) for q,a in _re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>',_faq_html.group(1) if _faq_html else '',_re.S)]
     ld=[_svc]
+    if _faq: ld.append(faq_ld(_faq))
     o=head(rel,title,desc,'business/agent-consulting/',ld,aud='partners')+header(rel)
     o=o.replace('family=Noto+Sans+JP:wght@400;500;600','family=Noto+Sans+JP:wght@400;500;700',1)
     o=o.replace('</head>','<style>\n'+css+'\n</style>\n</head>',1)
