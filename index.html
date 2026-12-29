@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="https://psr-seishinkai.org/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://psr-seishinkai.org/#org", "name": "一般社団法人 心理社会的リハビリテーション・星心会", "alternateName": "星心会", "url": "https://psr-seishinkai.org/", "telephone": "059-315-0697", "address": {"@type": "PostalAddress", "postalCode": "512-8048", "addressCountry": "JP", "addressRegion": "三重県", "addressLocality": "四日市市", "streetAddress": "山城町59-4"}, "areaServed": ["四日市市", "三重県", "名古屋市", "愛知県"], "logo": "https://psr-seishinkai.org/img/logo_black.svg", "sameAs": ["https://x.com/gcbfhq", "https://www.instagram.com/psr_seishinkai/", "https://www.threads.com/@psr_seishinkai"], "founder": {"@type": "Person", "@id": "https://psr-seishinkai.org/#founder", "name": "齊藤 連", "jobTitle": "代表"}}]}</script>
 
 <!-- Google tag (gtag.js) -->
@@ -32,30 +32,23 @@ gtag('config', 'G-XVX8LZ4DXC', {'content_group': 'top', 'business': 'top'});
 
 <style>
 :root {
-  --primary: #1f6f78;
-  --primary-light: #e8f4f5;
-  --primary-dark: #144e54;
-  --accent: #c96b4b;
-  --accent-light: #faede8;
-  --text-main: #2b3334;
-  --text-soft: #5e6c6e;
-  --bg-page: #f6f9f9;
-  --bg-white: #ffffff;
-  --border: #e1e9ea;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 2px 8px rgba(31, 111, 120, 0.05);
-  --shadow-md: 0 8px 24px rgba(31, 111, 120, 0.08);
-  --shadow-hover: 0 12px 30px rgba(31, 111, 120, 0.14);
+  --bg: #00020e;
+  --bg2: #060918;
+  --fg: #f4f1ec;
+  --muted: #dcd9d2;
+  --soft: #9aa3b8;
+  --line: #23283d;
+  --orange: #ff5c2a;
+  --mint: #5eead4;
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
-  font-family: 'Inter', 'Noto Sans JP', sans-serif;
-  color: var(--text-main);
-  background-color: var(--bg-page);
+  font-family: 'Noto Sans JP', 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
   line-height: 1.75;
+  letter-spacing: 0.02em;
   -webkit-font-smoothing: antialiased;
 }
 a { text-decoration: none; color: inherit; }
@@ -65,794 +58,271 @@ a { text-decoration: none; color: inherit; }
   position: fixed;
   top: 0; left: 0; width: 100%;
   height: 72px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(0, 2, 14, 0.92);
   backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 32px;
   z-index: 1000;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
 }
-.gh .logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-.gh .logo img {
-  height: 44px;
-  width: auto;
-}
-.gh .logo-text {
-  display: flex;
-  flex-direction: column;
-}
-.gh .logo-text .corp {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-soft);
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-}
-.gh .logo-text .brand-name {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--primary-dark);
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-}
-.gh nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.gh nav a {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-main);
-  transition: color .2s;
-}
-.gh nav a:hover {
-  color: var(--primary);
-}
-.gh .sns {
-  display: flex;
-  gap: 12px;
-  margin-left: 8px;
-  padding-left: 18px;
-  border-left: 1px solid var(--border);
-}
-.gh .sns a svg {
-  width: 17px;
-  height: 17px;
-  fill: var(--text-soft);
-  transition: fill .2s;
-}
-.gh .sns a:hover svg {
-  fill: var(--primary);
-}
+.gh .logo { display: flex; align-items: center; gap: 12px; }
+.gh .logo img { height: 40px; width: auto; }
+.gh .logo-text { display: flex; flex-direction: column; }
+.gh .logo-text .corp { font-size: 11px; color: var(--soft); line-height: 1.2; }
+.gh .logo-text .brand-name { font-size: 20px; font-weight: 700; color: var(--fg); letter-spacing: 0.06em; line-height: 1.2; }
+.gh nav { display: flex; align-items: center; gap: 24px; }
+.gh nav a { font-size: 15px; font-weight: 600; color: var(--muted); transition: color .2s; }
+.gh nav a:hover { color: var(--mint); }
+.gh .sns { display: flex; gap: 12px; margin-left: 8px; padding-left: 18px; border-left: 1px solid var(--line); }
+.gh .sns a svg { width: 17px; height: 17px; fill: var(--soft); transition: fill .2s; }
+.gh .sns a:hover svg { fill: var(--mint); }
 .cta-btn {
-  background: var(--accent);
+  background: var(--orange);
   color: #fff !important;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 9px 22px;
-  border-radius: 999px;
-  box-shadow: 0 3px 12px rgba(201, 107, 75, 0.28);
-  transition: transform .2s, background .2s;
-}
-.cta-btn:hover {
-  background: #b55c3c;
-  transform: translateY(-1px);
+  border-radius: 8px;
+  white-space: nowrap;
 }
 .menu-btn {
   display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
   background: none;
   border: none;
-  width: 32px;
-  height: 32px;
   cursor: pointer;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
+  padding: 8px;
 }
-.menu-btn i {
-  display: block;
-  width: 18px;
-  height: 2px;
-  background: var(--text-main);
-  border-radius: 1px;
-}
+.menu-btn i { display: block; width: 24px; height: 2px; background: var(--fg); }
 
 /* Hero */
-.hero {
+.tp-hero {
   position: relative;
   min-height: 580px;
-  padding-top: 100px;
+  padding-top: 72px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: #fff;
+  align-items: flex-end;
+  background: #00020e url(https://psr-seishinkai.org/img/hero_top.jpg) center/cover no-repeat;
   overflow: hidden;
 }
-.hero .bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  z-index: 1;
-}
-.hero .bg::after {
+.tp-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 78, 84, 0.72) 0%, rgba(15, 45, 49, 0.88) 100%);
+  background: linear-gradient(90deg, rgba(0,2,14,0.9) 0%, rgba(0,2,14,0.62) 55%, rgba(0,2,14,0.22) 100%);
 }
-.hero .hin {
-  position: relative;
-  z-index: 2;
-  max-width: 860px;
-  padding: 40px 24px;
+.tp-in { max-width: 1120px; margin: 0 auto; padding: 0 44px; width: 100%; }
+.tp-hero .tp-in { position: relative; z-index: 2; padding-top: 72px; padding-bottom: 60px; }
+.tp-hero .brand { font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: var(--mint); margin-bottom: 18px; }
+.tp-hero h1 { font-size: clamp(34px, 5.2vw, 60px); font-weight: 900; line-height: 1.22; color: var(--fg); }
+.tp-hero h1 .o { color: var(--orange); }
+.tp-hero .sub { margin-top: 20px; font-size: clamp(17px, 1.8vw, 22px); font-weight: 700; color: var(--muted); }
+.tp-hero .vac {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 28px; padding: 10px 22px;
+  border: 1.5px solid var(--mint); color: var(--mint);
+  font-weight: 700; font-size: 15px;
+  transition: background .2s, color .2s;
 }
-.hero .hlogo {
+.tp-hero .vac:hover { background: var(--mint); color: #00020e; }
+
+/* News Strip */
+.tp-news {
+  background: var(--bg2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 15px;
+}
+.tp-news .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+.tp-news .dt { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.tp-news a.item { color: var(--fg); font-weight: 600; }
+.tp-news a.item:hover { color: var(--mint); }
+.tp-news a.all { margin-left: auto; color: var(--mint); font-weight: 700; font-size: 14px; }
+
+/* Quick Nav */
+.tp-nav { border-bottom: 1px solid var(--line); background: var(--bg); }
+.tp-nav .grid4 { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tp-nav a {
+  padding: 22px 24px;
+  color: var(--fg);
+  font-weight: 800;
+  font-size: 18px;
+  border-right: 1px solid var(--line);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: baseline;
   gap: 10px;
-  margin-bottom: 20px;
+  transition: background .2s;
 }
-.hero .hlogo img {
-  height: 68px;
-  width: auto;
-  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));
-}
-.hero .hlogo .hero-corp {
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  opacity: 0.9;
-  font-weight: 500;
-}
-.hero .hlogo .hero-brand {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-}
-.hero .en {
-  font-size: 12px;
-  letter-spacing: 0.25em;
-  color: #a8d5db;
-  margin-bottom: 12px;
-  font-weight: 600;
-}
-.hero .copy {
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1.45;
-  margin-bottom: 24px;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-}
-.hero .copy span {
-  display: inline-block;
-}
-.hero .where {
-  display: inline-block;
-  font-size: 14px;
-  background: rgba(255,255,255,0.18);
-  backdrop-filter: blur(4px);
-  padding: 5px 16px;
-  border-radius: 999px;
-  margin-top: 12px;
-  border: 1px solid rgba(255,255,255,0.3);
-}
-.hero .acc {
-  position: relative;
-  z-index: 2;
-  font-size: 13px;
-  color: rgba(255,255,255,0.92);
-  background: rgba(15, 45, 49, 0.65);
-  backdrop-filter: blur(8px);
-  padding: 10px 24px;
-  border-radius: 999px;
-  margin: 10px 20px 24px;
-  border: 1px solid rgba(255,255,255,0.15);
-}
+.tp-nav a:last-child { border-right: 0; }
+.tp-nav a:hover { background: var(--bg2); }
+.tp-nav .no { font-size: 13px; color: var(--orange); font-weight: 900; letter-spacing: 0.1em; }
 
 /* Sections */
-.blk {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 80px 24px;
-}
-.blk .h {
-  text-align: center;
-  margin-bottom: 44px;
-}
-.blk .h .en {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--primary);
-  display: block;
-  margin-bottom: 6px;
-}
-.blk .h h2 {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--text-main);
-  letter-spacing: 0.04em;
-  margin-bottom: 10px;
-  position: relative;
-  display: inline-block;
-}
-.blk .h h2::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 36px;
-  height: 3px;
-  background: var(--primary);
-  border-radius: 2px;
-}
-.blk .h p {
-  color: var(--text-soft);
-  font-size: 15px;
-  margin-top: 14px;
-}
+.tp-sec { padding: 80px 0; border-top: 1px solid var(--line); }
+.tp-no { font-size: 14px; font-weight: 800; letter-spacing: 0.16em; color: var(--orange); margin-bottom: 10px; }
+.tp-h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 900; line-height: 1.25; margin-bottom: 34px; color: var(--fg); }
 
-/* Entry Navigation */
-#entry .aud {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-#entry .aud a {
-  background: var(--bg-white);
-  padding: 22px 20px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--primary);
+/* Tiles */
+.tp-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.tp-tiles-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.tile {
+  position: relative;
   display: flex;
   flex-direction: column;
-  transition: transform .2s, box-shadow .2s, border-color .2s;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--primary-dark);
-}
-#entry .aud a small {
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--text-soft);
-  margin-top: 8px;
-  line-height: 1.5;
-}
-#entry .aud a:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-top-color: var(--accent);
-}
-
-/* Card Lists */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
-}
-.sc {
-  background: var(--bg-white);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 16px;
-  gap: 18px;
-  transition: transform .2s, box-shadow .2s, border-color .2s;
-}
-.sc:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover);
-  border-color: rgba(31, 111, 120, 0.3);
-}
-.sc .th {
-  flex-shrink: 0;
-  width: 100px;
-  height: 100px;
-  border-radius: var(--radius-sm);
+  justify-content: flex-end;
+  min-height: 310px;
+  padding: 26px;
+  color: var(--fg);
   background-size: cover;
   background-position: center;
-  background-color: var(--primary-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.sc .th.t img {
-  width: 70%;
-  height: auto;
-  object-fit: contain;
-}
-.sc .bd {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.sc .ct {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--primary);
-  background: var(--primary-light);
-  padding: 3px 9px;
-  border-radius: 4px;
-  margin-bottom: 6px;
-}
-.sc .nm {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.4;
-  margin-bottom: 6px;
-}
-.sc .ln {
-  font-size: 13px;
-  color: var(--text-soft);
-  line-height: 1.55;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  border: 1px solid var(--line);
   overflow: hidden;
+  transition: border-color .2s;
 }
-
-/* Text List Cards */
-.lc {
-  background: var(--bg-white);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  transition: transform .2s, box-shadow .2s, border-color .2s;
-}
-.lc:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover);
-  border-color: rgba(31, 111, 120, 0.3);
-}
-.lc .ct {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--primary);
-  background: var(--primary-light);
-  padding: 3px 9px;
-  border-radius: 4px;
-  margin-bottom: 6px;
-}
-.sc .ct.is-accent, .lc .ct.is-accent {
-  color: var(--accent);
-  background: var(--accent-light);
-}
-.lc.is-prep {
-  background: #f9fbfb;
-  border-style: dashed;
-}
-.lc.is-prep .ct {
-  color: var(--text-soft);
-  background: #eef2f3;
-}
-.prep-note {
-  margin: 28px 0 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-soft);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.prep-note::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-.news-strip {
-  background: var(--bg-white);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 24px;
-}
-.news-strip .in {
-  max-width: 1080px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-  font-size: 13.5px;
-}
-.news-strip .tag {
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  letter-spacing: 0.04em;
-}
-.news-strip a.item {
-  color: var(--text-main);
-  font-weight: 500;
-}
-.news-strip a.item:hover {
-  color: var(--primary);
-  text-decoration: underline;
-}
-.news-strip a.all {
-  margin-left: auto;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--primary);
-}
-.lc .nm {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.4;
-  margin-bottom: 6px;
-}
-.lc .ln {
-  font-size: 13px;
-  color: var(--text-soft);
-  line-height: 1.55;
-}
-
-/* Button */
-.btn-wrap {
-  text-align: center;
-  margin-top: 36px;
-}
-.btn {
-  display: inline-block;
-  padding: 12px 32px;
-  background: var(--bg-white);
-  color: var(--primary);
-  border: 1.5px solid var(--primary);
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 14px;
-  transition: all .2s;
-}
-.btn:hover {
-  background: var(--primary);
-  color: #fff;
-  transform: translateY(-1px);
-}
-
-/* Access Section */
-.dark {
-  background: linear-gradient(135deg, #144e54 0%, #1f6f78 100%);
-  color: #fff;
-  padding: 80px 24px;
-}
-.dark .blk {
-  padding: 0;
-  max-width: 820px;
-}
-.dark .h .en {
-  color: #a8d5db;
-}
-.dark .big30 {
-  font-size: 24px;
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: 32px;
-}
-.dark .big30 em {
-  font-style: normal;
-  font-size: 38px;
-  color: #ffc97a;
-  margin: 0 4px;
-}
-.access-box {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: var(--radius-md);
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  backdrop-filter: blur(6px);
-}
-.access-box .stph {
-  width: 180px;
-  height: 130px;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-.access-box .lst {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 15px;
-}
-.access-box .lst li {
-  position: relative;
-  padding-left: 20px;
-  line-height: 1.5;
-}
-.access-box .lst li::before {
+.tile:hover { border-color: var(--mint); }
+.tile::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 8px;
-  width: 6px;
-  height: 6px;
-  background: #ffc97a;
-  border-radius: 50%;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,2,14,0.08) 0%, rgba(0,2,14,0.9) 82%);
 }
-.go-wrap {
-  text-align: center;
-  margin-top: 32px;
-}
-.dark .go {
-  display: inline-block;
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.4);
-  padding: 10px 28px;
-  border-radius: 999px;
-  font-size: 14px;
-  transition: all .2s;
-}
-.dark .go:hover {
-  background: rgba(255,255,255,0.15);
-  border-color: #fff;
-}
+.tile > * { position: relative; z-index: 2; }
+.tile .k { font-size: 13px; font-weight: 800; color: var(--mint); letter-spacing: 0.06em; margin-bottom: 4px; }
+.tile .nm { font-size: 24px; font-weight: 900; line-height: 1.3; }
+.tile .ln { font-size: 15.5px; color: var(--muted); margin-top: 8px; }
 
-/* Contact Section */
-.cta {
-  background: var(--bg-white);
-  padding: 70px 24px;
-  text-align: center;
-  border-bottom: 1px solid var(--border);
-}
-.cta .en {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-.cta h2 {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 8px;
-}
-.cta p {
-  color: var(--text-soft);
-  font-size: 14px;
-  margin-bottom: 28px;
-}
-.cta .row {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.cta .w {
-  background: var(--accent);
-  color: #fff;
-  padding: 14px 36px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 15px;
-  box-shadow: 0 4px 14px rgba(201, 107, 75, 0.28);
-  transition: transform .2s;
-}
-.cta .o {
-  background: var(--primary);
-  color: #fff;
-  padding: 14px 36px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 15px;
-  box-shadow: 0 4px 14px rgba(31, 111, 120, 0.28);
-  transition: transform .2s;
-}
-.cta .w:hover, .cta .o:hover {
-  transform: translateY(-2px);
-}
-.cta .tnum {
-  display: block;
-  font-size: 14px;
-  color: var(--text-soft);
-  margin-top: 18px;
-  font-weight: 500;
-}
-
-/* Footer */
-.gf {
-  background: #192223;
-  color: #9aa7a8;
-  padding: 60px 24px 30px;
-  font-size: 13px;
-}
-.gf .in {
-  max-width: 1040px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
-  gap: 32px;
-}
-.gf .logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #fff;
-}
-.gf .logo img {
-  height: 36px;
-  width: auto;
-  filter: brightness(0) invert(1);
-}
-.gf .logo-text .corp {
-  font-size: 10px;
-  color: #8da1a3;
-  display: block;
-}
-.gf .logo-text .brand-name {
-  font-size: 17px;
-  font-weight: 700;
-  color: #fff;
-}
-.gf p {
-  line-height: 1.7;
-}
-.gf a {
-  color: inherit;
-  transition: color .2s;
-}
-.gf a:hover {
-  color: #fff;
-}
-.gf h5 {
-  color: #fff;
-  font-size: 13px;
-  margin-bottom: 14px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-}
-.gf ul {
-  list-style: none;
+.tile-flat {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--mint);
+  padding: 28px 24px;
+  min-height: 220px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: space-between;
+  transition: border-color .2s;
 }
-.gf .cp {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding-top: 30px;
-  margin-top: 20px;
-  border-top: 1px solid rgba(255,255,255,0.08);
-  font-size: 12px;
-  color: #6c7c7d;
-}
+.tile-flat:hover { border-color: var(--mint); }
+.tile-flat .k { font-size: 13px; font-weight: 800; color: var(--mint); }
+.tile-flat .nm { font-size: 24px; font-weight: 900; margin-top: 8px; color: var(--fg); }
+.tile-flat .ln { font-size: 15.5px; color: var(--muted); margin-top: 10px; }
 
-/* Floating Action Button */
-.fab {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 700;
-  font-size: 14px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  box-shadow: 0 4px 18px rgba(201, 107, 75, 0.4);
-  z-index: 999;
-  transition: transform .2s;
-}
-.fab:hover {
-  transform: translateY(-2px);
-}
-
-.drawer {
-  display: none;
-  position: fixed;
-  top: 72px;
-  inset-inline: 0;
-  bottom: 0;
-  background: var(--bg-white);
-  z-index: 999;
-  overflow-y: auto;
-  padding: 8px 24px 48px;
-  border-top: 1px solid var(--border);
-}
-body.open { overflow: hidden; }
-body.open .drawer { display: block; }
-.drawer a {
-  display: block;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-main);
-}
-.drawer a:hover { color: var(--primary); }
-.drawer .sns {
+/* Partners split */
+.tp-feat { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; }
+.feat-main {
+  position: relative;
+  min-height: 330px;
+  padding: 32px;
   display: flex;
-  gap: 16px;
-  margin-top: 20px;
-  padding-top: 8px;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--fg);
+  background: #00020e url(https://psr-seishinkai.org/img/dojo/hero.jpg) right center/cover no-repeat;
+  border: 1px solid var(--orange);
 }
-.drawer .sns a {
-  border: 0;
-  padding: 0;
-  display: inline-flex;
+.feat-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #00020e 0%, rgba(0,2,14,0.75) 55%, rgba(0,2,14,0.1) 100%);
 }
-.drawer .sns svg {
-  width: 20px;
-  height: 20px;
-  fill: var(--text-soft);
-}
-.drawer .cta-btn {
-  display: inline-block;
-  margin-top: 24px;
-  text-align: center;
-  border: 0;
-}
-@media (min-width: 901px) {
-  body.open .drawer { display: none; }
-}
+.feat-main > * { position: relative; z-index: 2; }
+.feat-main .k { color: var(--orange); font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+.feat-main .nm { font-size: 30px; font-weight: 900; line-height: 1.25; }
+.feat-main .ln { font-size: 16px; color: var(--muted); margin-top: 8px; }
 
-/* Responsive adjustments */
+.feat-side { display: flex; flex-direction: column; gap: 20px; }
+.feat-sub {
+  flex: 1;
+  padding: 24px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--mint);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: border-color .2s;
+}
+.feat-sub:hover { border-color: var(--mint); }
+.feat-sub .k { font-size: 13px; font-weight: 800; color: var(--mint); }
+.feat-sub .nm { font-size: 21px; font-weight: 900; margin-top: 4px; color: var(--fg); }
+.feat-sub .ln { font-size: 15px; color: var(--muted); margin-top: 6px; }
+
+.prep-mini { margin-top: 22px; font-size: 15px; color: var(--soft); }
+.prep-mini a { color: var(--muted); text-decoration: underline; }
+
+/* Access & Contact */
+.tp-end { padding: 80px 0; border-top: 1px solid var(--line); background: var(--bg2); }
+.tp-end-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+.tp-end .acts { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 26px; }
+.tp-btn1 {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 0 32px; border-radius: 10px;
+  background: var(--orange); color: #fff; font-weight: 800; font-size: 17px;
+}
+.tp-btn2 {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 0 32px; border-radius: 10px;
+  border: 2px solid var(--mint); color: var(--mint); font-weight: 800; font-size: 17px;
+}
+.tp-acc-img { width: 100%; height: 240px; object-fit: cover; border: 1px solid var(--line); }
+
+/* Footer */
+.gf { background: #000; border-top: 1px solid var(--line); padding: 60px 24px 80px; font-size: 14px; color: var(--soft); }
+.gf .in { max-width: 1120px; margin: 0 auto; display: grid; gap: 36px; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; }
+.gf .logo { display: flex; align-items: center; gap: 10px; }
+.gf .logo img { height: 34px; }
+.gf .brand-name { font-size: 18px; font-weight: 700; color: var(--fg); }
+.gf .corp { font-size: 11px; color: var(--soft); display: block; }
+.gf h5 { font-size: 13px; font-weight: 700; color: var(--fg); margin-bottom: 12px; }
+.gf ul { list-style: none; }
+.gf li { margin-bottom: 8px; }
+.gf a:hover { color: var(--mint); }
+.gf .cp { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 20px; }
+
+/* Mobile */
+.fab { display: none; }
+.drawer {
+  position: fixed; top: 72px; inset-inline: 0; bottom: 0;
+  background: var(--bg); z-index: 999; overflow-y: auto;
+  padding: 24px 24px 48px; border-top: 1px solid var(--line);
+}
+.drawer a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 700; }
+.drawer .cta-btn { display: inline-block; margin-top: 20px; text-align: center; width: 100%; }
+.drawer .sns { display: flex; gap: 18px; margin-top: 24px; }
+.drawer .sns svg { width: 22px; height: 22px; fill: var(--muted); }
+
 @media (max-width: 900px) {
+  .gh { padding: 0 18px; }
   .gh nav, .gh .cta-btn { display: none; }
   .menu-btn { display: flex; }
-  .gf .in {
-    grid-template-columns: 1fr 1fr;
+  .tp-in { padding: 0 20px; }
+  .tp-hero { min-height: 460px; }
+  .tp-hero .tp-in { padding-top: 48px; padding-bottom: 44px; }
+  .tp-nav .grid4 { grid-template-columns: repeat(2, 1fr); }
+  .tp-nav a { font-size: 16px; padding: 16px 14px; border-bottom: 1px solid var(--line); }
+  .tp-sec { padding: 52px 0; }
+  .tp-tiles, .tp-tiles-2, .tp-feat, .tp-end-grid, .gf .in { grid-template-columns: 1fr; }
+  .tile { min-height: 230px; }
+  .tp-btn1, .tp-btn2 { width: 100%; }
+  .fab {
+    display: block; position: fixed; right: 16px; bottom: 20px; z-index: 900;
+    background: var(--orange); color: #fff; font-size: 15px; font-weight: 700;
+    padding: 12px 22px; border-radius: 9999px; box-shadow: 0 6px 20px rgba(0,0,0,0.45);
   }
 }
-
-@media (max-width: 600px) {
-  .hero .copy { font-size: 1.6rem; }
-  .hero { min-height: 480px; }
-  .cards { grid-template-columns: 1fr; }
-  .access-box { flex-direction: column; align-items: flex-start; }
-  .access-box .stph { width: 100%; height: 160px; }
-  .gf .in { grid-template-columns: 1fr; }
-}
 </style>
-<style id="vac-entry-css">
-.vac-entry{display:flex;align-items:center;gap:12px;margin:22px auto 0;padding:12px 16px;max-width:520px;background:#fff;color:#2b3334;border-radius:12px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.vac-entry:hover{color:#144e54}
-.vac-badge{flex:0 0 auto;background:#c2410c;color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;border-radius:999px;padding:6px 12px;line-height:1.35}
-.vac-copy{display:flex;flex-direction:column;line-height:1.45}
-.vac-copy b{font-size:16px}
-.vac-copy span{font-size:13px;font-weight:600}
-</style></head>
+</head>
 <body>
 
 <header class="gh">
   <a class="logo" href="/">
-    <img src="https://psr-seishinkai.org/img/mark_black.svg" alt="星心会 ロゴ">
+    <img src="https://psr-seishinkai.org/img/mark_white.svg" alt="星心会 ロゴ">
     <div class="logo-text">
       <span class="corp">一般社団法人 心理社会的リハビリテーション</span>
       <span class="brand-name">星心会</span>
@@ -880,216 +350,141 @@ body.open .drawer { display: block; }
   <button class="menu-btn" type="button" aria-label="メニュー" aria-controls="mobile-menu" aria-expanded="false"><i></i><i></i></button>
 </header>
 
-<section class="hero">
-  <div class="bg" style="background-image:url(https://psr-seishinkai.org/img/hero_top.jpg);"></div>
-  <div class="hin">
-    <div class="hlogo">
-      <img src="https://psr-seishinkai.org/img/mark_white.svg" alt="">
-      <span class="hero-corp">一般社団法人 心理社会的リハビリテーション</span>
-      <span class="hero-brand">星心会</span>
-    </div>
-    <p class="en">SEISHINKAI · YOKKAICHI</p>
-    <h1 class="copy">
-      <span>環境調整という、</span><br>
-      <span>メンタルヘルスケア</span>
-    </h1>
-    <div>
-      <span class="where">三重県四日市市</span>
-    </div>
-    <a class="vac-entry" href="ryozanpaku/"><span class="vac-badge">空室 残りわずか</span><span class="vac-copy"><b>梁山泊</b><span>見学・入居のご相談を受け付けています</span></span></a>
+<section class="tp-hero">
+  <div class="tp-in">
+    <p class="brand">星心会｜三重県四日市市</p>
+    <h1><span class="o">精神疾患</span>の<br>メンタルヘルスケア</h1>
+    <a class="vac" href="ryozanpaku/">梁山泊　空室 残りわずか →</a>
   </div>
-  <p class="acc">名古屋西ICから車で約30分 ／ 三岐線 山城駅から徒歩5分 ／ 四日市駅から三岐バス「団地下」</p>
 </section>
 
-<div class="news-strip">
-  <div class="in">
-    <span class="tag">お知らせ</span>
-    <a class="item" href="business/agent-consulting/">2026.12.29　福祉事業所向け「ローカルAI導入支援」ページを見やすく刷新しました</a>
-    <a class="all" href="news/">一覧を見る →</a>
+<div class="tp-news">
+  <div class="tp-in row">
+    <span class="dt">2026.12.29</span>
+    <a class="item" href="business/agent-consulting/">ローカルAI導入支援ページを見やすく刷新しました</a>
+    <a class="all" href="news/">お知らせ一覧 →</a>
   </div>
 </div>
 
-<section class="blk" id="entry">
-  <div class="h">
-    <span class="en">ENTRY</span>
-    <h2>どなたの相談ですか。</h2>
-    <p>診断も、通院歴も、手続きの知識も要りません。書類と手続きはこちらで進めます。</p>
+<nav class="tp-nav">
+  <div class="grid4">
+    <a href="#self"><span class="no">01</span>ご本人</a>
+    <a href="#family"><span class="no">02</span>ご家族</a>
+    <a href="#parents"><span class="no">03</span>お子さま</a>
+    <a href="#partners"><span class="no">04</span>企業・支援機関</a>
   </div>
-  <div class="aud">
-    <a href="#self">ご本人<small>眠れない・仕事が続かない・親元を出たい</small></a>
-    <a href="#family">ご家族<small>家族が家から出ない・日中の行き場がない</small></a>
-    <a href="#parents">保護者<small>落ち着きがない・かんしゃく・発達の悩み</small></a>
-    <a href="#partners">企業・支援機関<small>雇用定着・ストレスチェック・社内研修</small></a>
-  </div>
-</section>
+</nav>
 
-<section class="blk" id="self">
-  <div class="h">
-    <span class="en">FOR YOU</span>
-    <h2>ご本人</h2>
-    <p>眠れない、気分の波がある、仕事が続かない、親元を出たい。ご自身のことで困っている大人の方へ。</p>
-  </div>
-  <div class="cards">
-    <a class="sc" href="shichirin/">
-      <div class="th" style="background-image:url(https://psr-seishinkai.org/img/fish.jpg)"></div>
-      <div class="bd">
-        <span class="ct">自費参加・手続き不要</span>
+<section class="tp-sec" id="self">
+  <div class="tp-in">
+    <p class="tp-no">01 / ご本人</p>
+    <h2 class="tp-h2">ご自身のことで困っている成人の方へ</h2>
+    <div class="tp-tiles">
+      <a class="tile" href="shichirin/" style="background-image:url(https://psr-seishinkai.org/img/fish.jpg)">
         <p class="nm">しちりんの会</p>
         <p class="ln">火を囲めば黙っていても心がゆるみます。</p>
-      </div>
-    </a>
-    <a class="sc" href="ryozanpaku/">
-      <div class="th" style="background-image:url(https://psr-seishinkai.org/img/homemeal.jpg)"></div>
-      <div class="bd">
-        <span class="ct">住まい・受給者証不要</span>
+      </a>
+      <a class="tile" href="ryozanpaku/" style="background-image:url(https://psr-seishinkai.org/img/homemeal.jpg)">
         <p class="nm">自立支援寮 梁山泊</p>
-        <p class="ln">就労できる人の住まい。全国から入居できます。就職活動の拠点にも。</p>
-      </div>
-    </a>
-    <a class="sc" href="kokyu/">
-      <div class="th t" style="background:#e8f4f5;color:#144e54;font-weight:700;font-size:15px;line-height:1.35;text-align:center">火曜<br>9:30</div>
-      <div class="bd">
-        <span class="ct">オンライン・受給者証不要</span>
-        <p class="nm">オンライン呼吸法教室</p>
-        <p class="ln">毎週火曜 9:30〜10:00。カメラはオフでも参加できます。</p>
-      </div>
-    </a>
+        <p class="ln">就労のサポート</p>
+      </a>
+      <a class="tile-flat" href="kokyu/">
+        <div>
+          <span class="k">毎週火曜 9:30〜10:00</span>
+          <p class="nm">オンライン呼吸法教室</p>
+        </div>
+        <p class="ln">カメラはオフでも参加できます。</p>
+      </a>
+    </div>
   </div>
 </section>
 
-<section class="blk" id="family">
-  <div class="h">
-    <span class="en">FOR FAMILIES</span>
-    <h2>ご家族</h2>
-    <p>家族が家から出ない、日中の行き場がない。ご本人が動けなくても、ご家族からのご相談で始められます。</p>
-  </div>
-  <div class="cards">
-    <a class="sc" href="kintoun/">
-      <div class="th t"><img src="https://psr-seishinkai.org/img/kintoun-logo.png" alt="金斗雲 ロゴ"></div>
-      <div class="bd">
-        <span class="ct">訪問・受給者証対応</span>
-        <p class="nm">アウトリーチ 金斗雲</p>
+<section class="tp-sec" id="family">
+  <div class="tp-in">
+    <p class="tp-no">02 / ご家族</p>
+    <h2 class="tp-h2">ご家族からのご相談</h2>
+    <div class="tp-tiles-2">
+      <a class="tile-flat" href="kintoun/">
+        <div>
+          <p class="nm">居宅介護 金斗雲</p>
+        </div>
         <p class="ln">家から出られない、窓口まで行くのが難しい方へ直接訪問します。</p>
-      </div>
-    </a>
-    <a class="sc" href="chamu/">
-      <div class="th" style="background-image:url(https://psr-seishinkai.org/img/counter.jpg)"></div>
-      <div class="bd">
-        <span class="ct">日中の居場所・受給者証対応</span>
+      </a>
+      <a class="tile" href="chamu/" style="background-image:url(https://psr-seishinkai.org/img/counter.jpg)">
+        <span class="k">生活介護・日中の居場所</span>
         <p class="nm">生活介護事業所 茶夢</p>
         <p class="ln">料理・喫茶・読書・アートなどを通じて、静かに穏やかに過ごします。</p>
-      </div>
-    </a>
+      </a>
+    </div>
   </div>
 </section>
 
-<section class="blk" id="parents">
-  <div class="h">
-    <span class="en">FOR PARENTS</span>
-    <h2>お子さまの保護者</h2>
-    <p>落ち着きがない、かんしゃくが多い、集団生活が苦手なお子さまの保護者の方へ。</p>
-  </div>
-  <div class="cards">
-    <a class="sc" href="leo/">
-      <div class="th" style="background-image:url(https://psr-seishinkai.org/img/panda.jpg)"></div>
-      <div class="bd">
-        <span class="ct">子どもの情緒・受給者証対応</span>
-        <p class="nm">児発・放デイ レオ</p>
-        <p class="ln">すべての基礎となる「情緒」の安定を丁寧に図ります。</p>
-      </div>
-    </a>
-    <a class="sc" href="leo/parent-training/">
-      <div class="th" style="background-image:url(https://psr-seishinkai.org/img/pt-classroom.jpg)"></div>
-      <div class="bd">
-        <span class="ct">保護者向け・受給者証不要</span>
+<section class="tp-sec" id="parents">
+  <div class="tp-in">
+    <p class="tp-no">03 / お子さま</p>
+    <h2 class="tp-h2">落ち着きがない、かんしゃくが多いお子さまへ</h2>
+    <div class="tp-tiles">
+      <a class="tile" href="leo/" style="background-image:url(https://psr-seishinkai.org/img/panda.jpg)">
+        <span class="k">児発・放デイ</span>
+        <p class="nm">レオ</p>
+        <p class="ln">すべての基礎となる「情緒」の安定を図ります。</p>
+      </a>
+      <a class="tile" href="leo/parent-training/" style="background-image:url(https://psr-seishinkai.org/img/pt-classroom.jpg)">
+        <span class="k">アドラー心理学</span>
         <p class="nm">ペアレントトレーニング</p>
-        <p class="ln">アドラー心理学に基づく親御さんのための伴走支援講座です。</p>
+        <p class="ln">親御さんのための伴走支援講座です。</p>
+      </a>
+      <a class="tile-flat" href="leo/assessment/">
+        <div>
+          <span class="k">WISC-V・新版K式</span>
+          <p class="nm">発達検査</p>
+        </div>
+        <p class="ln">検査して点数を出すだけで終わりにせず、その後の生活環境につなげます。</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="tp-sec" id="partners">
+  <div class="tp-in">
+    <p class="tp-no">04 / 企業・支援機関</p>
+    <h2 class="tp-h2">職場・福祉事業所の支援</h2>
+    <div class="tp-feat">
+      <a class="feat-main" href="business/agent-consulting/">
+        <span class="k">ローカルAI導入支援</span>
+        <p class="nm">AIエージェントコンサル</p>
+        <p class="ln">データが外に出ない、福祉現場のためのAI。</p>
+      </a>
+      <div class="feat-side">
+        <a class="feat-sub" href="business/stress-check-training/">
+          <span class="k">オンライン完結</span>
+          <p class="nm">ストレスチェック実施者養成研修</p>
+          <p class="ln">歯科医師・看護師・精神保健福祉士・公認心理師の方が対象です。</p>
+        </a>
+        <a class="feat-sub" href="kokyu/">
+          <span class="k">障害者雇用に取り組む法人様むけ</span>
+          <p class="nm">オンライン呼吸法教室</p>
+          <p class="ln">毎週火曜 9:30〜10:00</p>
+        </a>
       </div>
-    </a>
-    <a class="lc" href="leo/assessment/">
-      <span class="ct">WISC-V・新版K式・受給者証不要</span>
-      <p class="nm">発達検査</p>
-      <p class="ln">検査して点数を出すだけで終わりにせず、その後の生活環境につなげます。</p>
-    </a>
+    </div>
+    <p class="prep-mini">準備中（個別のご相談は受付中）：<a href="business/employment/">雇用定着サポート</a> ／ <a href="business/stress-check/">ストレスチェック</a> ／ <a href="business/training/">研修</a></p>
   </div>
 </section>
 
-<section class="blk" id="partners">
-  <div class="h">
-    <span class="en">FOR PARTNERS</span>
-    <h2>企業・支援機関</h2>
-    <p>職場におけるメンタルヘルス対策や、福祉事業所の業務支援を行います。</p>
-  </div>
-  <div class="cards">
-    <a class="lc" href="business/agent-consulting/">
-      <span class="ct is-accent">公開中・AIエージェント導入</span>
-      <p class="nm">AIエージェントコンサル</p>
-      <p class="ln">データが外に出ない、福祉事業所向けのローカルAI導入を支援します。</p>
-    </a>
-    <a class="lc" href="business/stress-check-training/">
-      <span class="ct is-accent">受付中・オンライン完結</span>
-      <p class="nm">ストレスチェック実施者養成研修</p>
-      <p class="ln">歯科医師・看護師・精神保健福祉士・公認心理師の方が対象です。</p>
-    </a>
-    <a class="lc" href="kokyu/">
-      <span class="ct">受付中・法人契約可</span>
-      <p class="nm">オンライン呼吸法教室</p>
-      <p class="ln">毎週火曜 9:30〜10:00。就業時間内の30分です。法人契約はご相談ください。</p>
-    </a>
-  </div>
-  <p class="prep-note">以下はWebページ準備中です（個別のご相談は電話・フォームで受け付けています）</p>
-  <div class="cards">
-    <a class="lc is-prep" href="business/employment/">
-      <span class="ct">準備中・ご相談可</span>
-      <p class="nm">雇用定着サポート</p>
-      <p class="ln">メンタルヘルスの実務家が、社員一人ひとりを継続的に担当します。</p>
-    </a>
-    <a class="lc is-prep" href="business/stress-check/">
-      <span class="ct">準備中・ご相談可</span>
-      <p class="nm">ストレスチェック</p>
-      <p class="ln">形骸化させず、組織のメンタルヘルス改善に直結させるラインケア。</p>
-    </a>
-    <a class="lc is-prep" href="business/training/">
-      <span class="ct">準備中・ご相談可</span>
-      <p class="nm">研修</p>
-      <p class="ln">施設や企業の課題に合わせたオーダーメイド研修を実施します。</p>
-    </a>
-  </div>
-  <div class="btn-wrap">
-    <a class="btn" href="contact/">企業・法人向けのご相談はこちら →</a>
-  </div>
-</section>
-
-<div class="dark">
-  <section class="blk">
-    <div class="h">
-      <span class="en">ACCESS</span>
-      <h2>アクセス</h2>
+<section class="tp-end" id="contact">
+  <div class="tp-in tp-end-grid">
+    <div>
+      <p class="tp-no">ACCESS &amp; CONTACT</p>
+      <h2 class="tp-h2" style="margin-bottom:16px">名古屋西ICから車で30分</h2>
+      <p style="font-size:16.5px;color:var(--muted)">三岐線 山城駅から徒歩5分 ／ 四日市駅から三岐バス「団地下」下車<br>本部：三重県四日市市山城町59-4（<a href="access/" style="color:var(--mint);text-decoration:underline">アクセスの詳細</a>）</p>
+      <div class="acts">
+        <a class="tp-btn1" href="contact/">問合せフォームへ</a>
+        <a class="tp-btn2" href="tel:0593150697">電話 059-315-0697</a>
+      </div>
     </div>
-    <p class="big30">名古屋西ICから車で <em>30</em> 分</p>
-    <div class="access-box">
-      <img class="stph" src="https://psr-seishinkai.org/img/yamashiro_st.jpg" alt="三岐線 山城駅" loading="lazy" width="1600" height="1201">
-      <ul class="lst">
-        <li>三岐線 山城駅から徒歩5分</li>
-        <li>四日市駅から三岐バス「団地下」下車</li>
-        <li>本部：三重県四日市市山城町59-4</li>
-      </ul>
-    </div>
-    <div class="go-wrap">
-      <a class="go" href="access/">アクセスの詳細を見る</a>
-    </div>
-  </section>
-</div>
-
-<section class="cta" id="contact">
-  <p class="en">CONTACT</p>
-  <h2>ご相談</h2>
-  <p>どの事業に相談すべきか決まっていなくても大丈夫です。</p>
-  <div class="row">
-    <a class="o" href="tel:0593150697">電話</a>
-    <a class="w" href="contact/">問合せフォーム</a>
+    <img class="tp-acc-img" src="https://psr-seishinkai.org/img/yamashiro_st.jpg" alt="三岐線 山城駅" loading="lazy" width="1600" height="1201">
   </div>
-  <a class="tnum" href="tel:0593150697">TEL：059-315-0697</a>
 </section>
 
 <footer class="gf">
@@ -1097,18 +492,17 @@ body.open .drawer { display: block; }
     <div>
       <a class="logo" href="/">
         <img src="https://psr-seishinkai.org/img/mark_white.svg" alt="星心会">
-        <div class="logo-text">
+        <div>
           <span class="corp">一般社団法人 心理社会的リハビリテーション</span>
           <span class="brand-name">星心会</span>
         </div>
       </a>
       <p style="margin-top:16px">
-        一般社団法人 心理社会的リハビリテーション・星心会<br>
         〒512-8048 三重県四日市市山城町59-4<br>
         TEL <a href="tel:0593150697">059-315-0697</a><br>
         名古屋西ICより車で約30分／山城駅徒歩5分
       </p>
-      <p style="margin-top:12px"><a href="about/">法人情報</a></p>
+      <p style="margin-top:12px"><a href="about/">法人情報</a> ／ <a href="faq/">よくある質問</a></p>
     </div>
     <div>
       <h5>ご本人</h5>
@@ -1136,19 +530,19 @@ body.open .drawer { display: block; }
     <div>
       <h5>企業・支援機関</h5>
       <ul>
+        <li><a href="business/agent-consulting/">エージェントコンサル</a></li>
+        <li><a href="business/stress-check-training/">実施者養成研修</a></li>
+        <li><a href="kokyu/">オンライン呼吸法教室</a></li>
         <li><a href="business/employment/">雇用定着サポート</a></li>
         <li><a href="business/stress-check/">ストレスチェック</a></li>
-        <li><a href="business/stress-check-training/">実施者養成研修</a></li>
-        <li><a href="business/agent-consulting/">エージェントコンサル</a></li>
         <li><a href="business/training/">研修</a></li>
-        <li><a href="kokyu/">オンライン呼吸法教室</a></li>
       </ul>
     </div>
     <p class="cp">© 星心会 一般社団法人 心理社会的リハビリテーション・星心会</p>
   </div>
 </footer>
 
-<a class="fab" href="#contact">問合せフォーム</a>
+<a class="fab" href="contact/">問合せフォーム</a>
 
 <div class="drawer" id="mobile-menu" hidden>
   <a href="#self">ご本人</a>
