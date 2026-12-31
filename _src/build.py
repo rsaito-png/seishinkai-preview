@@ -2044,3 +2044,6 @@ def normalize_apex_urls():
 
 stamp_ga()
 normalize_apex_urls()
+
+# AIエージェント向け構造化データ・llms.txt（手置きページにも最後に反映する）
+import agent_data as _agent_data; _agent_data.run(OUT)

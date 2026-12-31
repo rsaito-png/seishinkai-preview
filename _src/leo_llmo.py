@@ -264,7 +264,7 @@ def jsonld_script():
 def replace_jsonld(html):
     nxt, n = re.subn(
         r'<script type="application/ld\+json">.*?</script>',
-        jsonld_script(),
+        lambda _m: jsonld_script(),
         html,
         count=1,
         flags=re.S,
