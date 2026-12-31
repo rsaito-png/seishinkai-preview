@@ -1,302 +1,673 @@
-/* 梁山泊：仕事のあとに戻る家の気配。茶夢の喫茶とは色を分ける。 */
+/* 梁山泊：経済誌・ビジネス特集テイスト（案2A：白×黒×朱赤・紙目テクスチャ） */
 body.aud-self{
-  --ryo-ink:#221910;
-  --ryo-sub:#5c4c3f;
-  --ryo-paper:#f6f0e8;
-  --ryo-card:#fffdf9;
-  --ryo-line:#e4d8c8;
-  --ryo-copper:#9a4f24;
-  --ryo-night:#2a1f18;
+  --ryo-ink:#141416;
+  --ryo-sub:#55524d;
+  --ryo-paper:#faf8f4;
+  --ryo-paper-alt:#f2efe7;
+  --ryo-white:#ffffff;
+  --ryo-line:#d8d3c9;
+  --ryo-rule:#141416;
+  --ryo-red:#bc2a18;
+  --ryo-red-dark:#961f10;
+  --ryo-dark:#101114;
+  --hi:#bc2a18;
+  background-color:var(--ryo-paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  color:var(--ryo-ink);
+  font-family:"Noto Sans JP","Inter",sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
-body.aud-self{background:var(--ryo-paper);color:var(--ryo-ink)}
-body.aud-self .hero.ryo-hero::after{
-  background:linear-gradient(180deg,rgba(34,25,16,.15) 0%,rgba(34,25,16,.82) 88%);
-}
-body.aud-self .ryo-badge{
-  display:inline-block;
-  background:var(--ryo-copper);
-  color:#fff;
-  font-weight:700;
-  font-size:13px;
-  letter-spacing:.06em;
-  padding:6px 14px;
-  border-radius:999px;
-}
-body.aud-self #what{
-  max-width:880px;
-  margin:0 auto;
-  padding:48px 20px 20px;
-}
-body.aud-self #what .prose.old,
-body.aud-self #what .ryo-body{display:contents}
-body.aud-self .ryo-lead-card,
-body.aud-self .ryo-rent,
-body.aud-self .ryo-place,
-body.aud-self .ryo-visit{
-  background:var(--ryo-card);
-  border:1px solid var(--ryo-line);
-  border-radius:18px;
-  box-shadow:0 10px 28px -12px rgba(34,25,16,.12);
-}
-body.aud-self .ryo-lead-card{
-  padding:28px 24px;
-  margin:0 0 28px;
-}
-body.aud-self .ryo-lead-card h3{
-  font-family:"Noto Serif JP",serif;
-  font-size:clamp(20px,4vw,26px);
-  line-height:1.5;
-  margin:0 0 12px;
-  background:none;
-  padding:0;
-}
-body.aud-self .ryo-lead-card p{margin:0;color:var(--ryo-sub);line-height:1.9}
-body.aud-self .ryo-sec-title{
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.12em;
-  color:var(--ryo-copper);
-  margin:0 0 12px;
-}
-body.aud-self .ryo-steps{
-  display:grid;
-  gap:12px;
-  margin:0 0 28px;
-  padding:0;
-  list-style:none;
-  counter-reset:ryo;
-}
-body.aud-self .ryo-steps li{
-  counter-increment:ryo;
-  display:grid;
-  grid-template-columns:2.4em 1fr;
-  gap:4px 12px;
-  align-items:start;
-  background:var(--ryo-card);
-  border:1px solid var(--ryo-line);
-  border-radius:16px;
-  padding:16px 18px;
-}
-body.aud-self .ryo-steps li:before{
-  content:counter(ryo);
-  font-weight:700;
-  color:var(--ryo-copper);
-  font-size:18px;
-  line-height:1.2;
-  grid-row:1 / span 2;
-}
-body.aud-self .ryo-steps .k,
-body.aud-self .ryo-steps .v{grid-column:2}
-body.aud-self .ryo-steps dt,
-body.aud-self .ryo-steps .k{
-  font-weight:700;
-  margin:0 0 2px;
-}
-body.aud-self .ryo-steps dd,
-body.aud-self .ryo-steps .v{
-  margin:0;
-  color:var(--ryo-sub);
-  font-size:15px;
-}
-body.aud-self .ryo-facts{
-  display:grid;
-  gap:16px;
-  margin:0 0 28px;
-}
-@media(min-width:700px){
-  body.aud-self .ryo-facts{grid-template-columns:1.1fr .9fr}
-  body.aud-self .ryo-steps{grid-template-columns:1fr 1fr 1fr}
-  body.aud-self .ryo-steps li{grid-template-columns:1fr}
-  body.aud-self .ryo-steps li:before{grid-row:auto;margin-bottom:8px}
-  body.aud-self .ryo-steps .k,
-  body.aud-self .ryo-steps .v{grid-column:auto}
-}
-body.aud-self .ryo-rent,
-body.aud-self .ryo-place{overflow:hidden;padding:0}
-body.aud-self .ryo-rent-inner,
-body.aud-self .ryo-place-inner{padding:22px 22px 24px}
-body.aud-self .ryo-rent .ryo-num{
-  font-family:"Noto Serif JP",serif;
-  font-size:clamp(36px,7vw,52px);
-  line-height:1.1;
-  letter-spacing:.02em;
-  margin:4px 0 8px;
-}
-body.aud-self .ryo-rent .ryo-num small{font-size:.42em;font-weight:500;margin-left:.2em}
-body.aud-self .ryo-photo{
-  width:100%;
-  aspect-ratio:16/10;
-  object-fit:cover;
-  display:block;
+body.aud-self .fab{display:none!important}
+body.aud-self .gh{
+  background:rgba(250,248,244,.94);
+  border-bottom:1px solid var(--ryo-line);
 }
 
-body.aud-self .ryo-rooms{margin:0 0 8px}
-body.aud-self .ryo-rooms figure{margin:0 0 22px}
-body.aud-self .ryo-rooms .ryo-photo{
-  aspect-ratio:auto;
-  object-fit:contain;
-  height:auto;
-  border-radius:16px;
+/* ====== 1. 最初の画面（経済誌カバー） ====== */
+body.aud-self .ryo-cover{
+  max-width:980px;
+  margin:0 auto;
+  padding:20px 20px 0;
 }
-body.aud-self .ryo-rooms figcaption{
-  margin:8px 2px 0;
-  font-size:14px;
+body.aud-self .ryo-masthead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:12px;
+  border-bottom:2px solid var(--ryo-rule);
+}
+body.aud-self .ryo-masthead-loc{
+  margin:0;
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--ryo-ink);
+}
+body.aud-self .ryo-vac-tag{
+  display:inline-block;
+  background:var(--ryo-red);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  padding:6px 14px;
+  line-height:1.2;
+  white-space:nowrap;
+}
+body.aud-self .ryo-title-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px 24px;
+  align-items:end;
+  margin:18px 0 14px;
+}
+@media(min-width:540px){
+  body.aud-self .ryo-title-grid{
+    grid-template-columns:auto 1fr;
+    gap:16px 32px;
+  }
+}
+body.aud-self .ryo-title-grid h1{
+  margin:0;
+  font-family:"Noto Serif JP",serif;
+  font-weight:900;
+  font-size:clamp(52px,14vw,88px);
+  line-height:1.02;
+  letter-spacing:.04em;
+  color:var(--ryo-ink);
+}
+body.aud-self .ryo-title-grid h1 .ryo-yomi{
+  display:block;
+  margin-top:6px;
+  font-family:"Noto Sans JP",sans-serif;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.16em;
+  color:var(--ryo-sub);
+}
+body.aud-self .ryo-spec-box{padding-bottom:4px}
+body.aud-self .ryo-spec-catch{
+  margin:0;
+  font-family:"Noto Serif JP",serif;
+  font-size:clamp(16px,4.2vw,21px);
+  font-weight:700;
+  line-height:1.55;
+  color:var(--ryo-ink);
+}
+body.aud-self .ryo-spec-sub{
+  margin:6px 0 0;
+  font-size:13.5px;
   line-height:1.6;
   color:var(--ryo-sub);
 }
-body.aud-self .ryo-visit{padding:22px 22px 24px;margin:0 0 8px}
-body.aud-self #partners{background:transparent}
-body.aud-self #faq.enh{
-  max-width:880px;
-  padding-top:24px;
-}
-body.aud-self #faq.enh h2{
-  font-family:"Noto Serif JP",serif;
-  letter-spacing:.04em;
-}
-body.aud-self #faq.enh details{border-bottom-color:var(--ryo-line)}
-body.aud-self #faq.enh summary{color:var(--ryo-ink)}
-body.aud-self #faq.enh details>div{color:var(--ryo-sub)}
 
-body.aud-self #partners .lst{
-  list-style:none;
-  padding:0;
-  margin:0;
-  display:grid;
-  gap:12px;
-}
-body.aud-self #partners .lst li{
-  background:var(--ryo-card);
-  border:1px solid var(--ryo-line);
-  border-radius:16px;
-  padding:18px 20px;
-  line-height:1.8;
-}
-body.aud-self #partners .lst b{
-  display:block;
-  margin:0 0 6px;
-  font-size:16px;
-}
-
+/* 札（先頭に実績の札） */
 body.aud-self .ryo-chips{
-  display:flex;flex-wrap:wrap;gap:8px;
-  margin:0 0 20px;padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 18px;
+  padding:0;
 }
 body.aud-self .ryo-chips span{
-  display:inline-block;
-  border:1px solid var(--ryo-line);
-  background:var(--ryo-card);
+  display:inline-flex;
+  align-items:center;
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  padding:6px 11px;
+  background:var(--ryo-white);
+  border:1px solid var(--ryo-ink);
   color:var(--ryo-ink);
-  font-size:13px;font-weight:700;letter-spacing:.04em;
-  padding:7px 12px;border-radius:999px;
+  line-height:1.3;
+}
+body.aud-self .ryo-chips span.ryo-chip-main{
+  background:var(--ryo-ink);
+  border-color:var(--ryo-ink);
+  color:#fff;
+  border-left:4px solid var(--ryo-red);
 }
 
+/* 表紙写真（山城駅） */
+body.aud-self .ryo-cover-fig{
+  margin:0 -20px;
+}
+@media(min-width:980px){
+  body.aud-self .ryo-cover-fig{margin:0}
+}
+body.aud-self .ryo-cover-fig img{
+  display:block;
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  object-position:50% 52%;
+  filter:saturate(1.06) contrast(1.04);
+}
+body.aud-self .ryo-cover-fig figcaption{
+  background:var(--ryo-dark);
+  color:#e8e5de;
+  font-size:12.5px;
+  letter-spacing:.06em;
+  padding:9px 20px;
+  line-height:1.45;
+}
+
+/* 表紙下：見学・相談アクション */
+body.aud-self .ryo-cover-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 20px;
+  padding:16px 0 22px;
+  border-bottom:4px solid var(--ryo-rule);
+}
+body.aud-self .ryo-cover-lead{
+  margin:0;
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--ryo-ink);
+}
+body.aud-self .ryo-cover-acts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  width:100%;
+}
+@media(min-width:600px){
+  body.aud-self .ryo-cover-acts{width:auto}
+}
+body.aud-self .ryo-cover-acts a{
+  flex:1 1 44%;
+  min-height:46px;
+  padding:10px 22px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-decoration:none;
+  white-space:nowrap;
+}
+body.aud-self .ryo-cover-acts .w{
+  background:var(--ryo-red);
+  color:#fff;
+}
+body.aud-self .ryo-cover-acts .w:hover{background:var(--ryo-red-dark)}
+body.aud-self .ryo-cover-acts .o{
+  background:var(--ryo-white);
+  color:var(--ryo-ink);
+  border:1.5px solid var(--ryo-ink);
+}
+
+/* ====== 本文ラッパー ====== */
+body.aud-self #what{
+  max-width:980px;
+  margin:0 auto;
+  padding:32px 20px 32px;
+}
+body.aud-self #what .prose.old,
+body.aud-self #what .ryo-body{display:contents}
+
+/* ====== 2. 雇用されても、続かない人が多い（定着率49.3%） ====== */
 body.aud-self .ryo-story{
-  background:var(--ryo-night);
-  color:#f6f0e8;
-  border-radius:18px;
-  padding:28px 24px 24px;
-  margin:0 0 28px;
+  margin:0 0 40px;
+  padding:0 0 32px;
+  border-bottom:1px solid var(--ryo-line);
 }
 body.aud-self #what .ryo-story h2,
 body.aud-self .ryo-story h2{
   font-family:"Noto Serif JP",serif;
-  font-size:clamp(22px,5.2vw,30px);
-  line-height:1.4;
-  font-weight:700 !important;
-  margin:0 0 18px !important;
-  color:#fffdf9 !important;
-  background:none !important;
-  border:0 !important;
-  border-left:0 !important;
-  border-bottom:0 !important;
-  padding:0 !important;
-  width:auto;
-  max-width:none;
+  font-size:clamp(22px,5.5vw,32px);
+  font-weight:900!important;
+  line-height:1.38;
+  letter-spacing:.02em;
+  color:var(--ryo-ink)!important;
+  margin:0 0 18px!important;
+  padding:0!important;
+  background:none!important;
+  border:0!important;
+}
+body.aud-self .ryo-stat-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px 28px;
+  align-items:center;
+}
+@media(min-width:560px){
+  body.aud-self .ryo-stat-grid{grid-template-columns:auto 1fr}
 }
 body.aud-self .ryo-stat-num{
+  font-family:"Inter","Noto Sans JP",sans-serif;
   font-weight:900;
-  font-size:clamp(64px,16vw,88px);
-  line-height:.95;
+  font-size:clamp(64px,16vw,90px);
+  line-height:.92;
   letter-spacing:-.04em;
   margin:0;
-  color:#fff;
+  color:var(--ryo-red);
 }
-body.aud-self .ryo-stat-num span{font-size:.42em;margin-left:.06em;font-weight:700}
-body.aud-self .ryo-stat-label{
-  margin:10px 0 0;
-  font-size:15px;
+body.aud-self .ryo-stat-num span{
+  font-size:.46em;
+  margin-left:.04em;
   font-weight:700;
-  line-height:1.55;
-  color:#f6f0e8;
+}
+body.aud-self .ryo-stat-label{
+  margin:0;
+  font-size:16.5px;
+  font-weight:700;
+  line-height:1.5;
+  color:var(--ryo-ink);
 }
 body.aud-self .ryo-stat-src{
-  margin:10px 0 0;
-  font-size:11px;
+  margin:8px 0 0;
+  font-size:12px;
   line-height:1.65;
-  opacity:.78;
+  color:var(--ryo-sub);
 }
-body.aud-self .ryo-stat-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+body.aud-self .ryo-stat-src a{
+  color:var(--ryo-ink);
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+
+/* ====== 3. 平日の1日（横流れの図＋支えと定着フローを統合） ====== */
+body.aud-self .ryo-day{
+  margin:0 0 44px;
+  padding:24px 20px 26px;
+  background:var(--ryo-white);
+  border:1px solid var(--ryo-line);
+  border-top:3px solid var(--ryo-rule);
+}
+body.aud-self .ryo-sec-title{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  color:var(--ryo-red);
+  margin:0 0 10px;
+}
+body.aud-self #what .ryo-day h2,
+body.aud-self .ryo-day h2{
+  font-family:"Noto Serif JP",serif;
+  font-size:clamp(20px,5vw,26px);
+  font-weight:900!important;
+  line-height:1.35;
+  color:var(--ryo-ink)!important;
+  margin:0 0 18px!important;
+  padding:0!important;
+  background:none!important;
+  border:0!important;
+}
+body.aud-self .ryo-day-track{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px 14px;
+}
+@media(min-width:680px){
+  body.aud-self .ryo-day-track{
+    grid-template-columns:repeat(6,1fr);
+    gap:10px 14px;
+  }
+}
+body.aud-self .ryo-day-track li{
+  position:relative;
+  background:var(--ryo-paper);
+  border:1px solid var(--ryo-line);
+  border-top:2px solid var(--ryo-ink);
+  padding:12px 6px;
+  text-align:center;
+}
+body.aud-self .ryo-day-track li.is-meal{
+  border-top-color:var(--ryo-red);
+}
+body.aud-self .ryo-day-track li::after{
+  content:"→";
+  position:absolute;
+  right:-13px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:12px;
+  font-weight:900;
+  color:var(--ryo-sub);
+}
+body.aud-self .ryo-day-track li:last-child::after{display:none}
+@media(max-width:679px){
+  body.aud-self .ryo-day-track li:nth-child(3)::after{display:none}
+}
+body.aud-self .ryo-day-track .step-num{
+  display:block;
+  font-family:"Inter",sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--ryo-red);
+  margin-bottom:4px;
+}
+body.aud-self .ryo-day-track b{
+  display:block;
+  font-size:15px;
+  font-weight:700;
+  color:var(--ryo-ink);
+  line-height:1.3;
+}
+body.aud-self .ryo-day-helper{
+  margin:14px 0 0;
+  padding:10px 14px;
+  background:var(--ryo-paper-alt);
+  border-left:3px solid var(--ryo-red);
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--ryo-ink);
+  line-height:1.5;
+}
+body.aud-self .ryo-day-helper span{
+  font-weight:500;
+  color:var(--ryo-sub);
+  margin-left:6px;
+}
+
+/* 統合した支え→定着の図 */
 body.aud-self .ryo-flow{
-  margin:22px 0 0;
+  margin:18px 0 0;
   padding-top:18px;
-  border-top:1px solid rgba(246,240,232,.22);
+  border-top:1px solid var(--ryo-line);
 }
 body.aud-self .ryo-flow-row{
   display:grid;
-  grid-template-columns:1fr 1fr 1.35fr;
-  gap:6px;
+  grid-template-columns:1fr 1fr 1.25fr;
+  gap:8px;
   align-items:stretch;
 }
 body.aud-self .ryo-flow-cell{
-  background:rgba(255,253,249,.08);
-  border:1px solid rgba(246,240,232,.2);
-  border-radius:12px;
-  padding:10px 6px 9px;
+  background:var(--ryo-paper);
+  border:1px solid var(--ryo-line);
+  padding:10px 6px;
   text-align:center;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  min-height:4.6em;
 }
 body.aud-self .ryo-flow-cell b{
   display:block;
-  font-size:12px;
+  font-size:12.5px;
   font-weight:700;
   line-height:1.4;
-  color:#fffdf9;
+  color:var(--ryo-ink);
   word-break:keep-all;
-  line-break:strict;
-  overflow-wrap:normal;
 }
 body.aud-self .ryo-flow-cell small{
   display:block;
   margin-top:3px;
-  font-size:9px;
-  font-weight:500;
-  letter-spacing:.04em;
-  opacity:.75;
-  color:#f6f0e8;
+  font-size:10px;
+  color:var(--ryo-sub);
 }
 body.aud-self .ryo-flow-arrow{
   text-align:center;
-  font-size:16px;
+  font-size:15px;
+  font-weight:900;
   line-height:1;
-  margin:6px 0 4px;
-  color:#fffdf9;
-  opacity:.7;
+  margin:8px 0;
+  color:var(--ryo-red);
 }
-body.aud-self .ryo-flow-result{
-  background:rgba(255,253,249,.14);
-  border:1px solid rgba(246,240,232,.28);
-  border-radius:12px;
-  padding:10px 12px;
-  text-align:center;
+body.aud-self .ryo-outcome{
+  background:var(--ryo-dark);
+  color:#fff;
+  padding:13px 16px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:6px 14px;
   font-weight:700;
   font-size:15px;
+  letter-spacing:.05em;
+}
+body.aud-self .ryo-outcome .arr{color:#e56b5a;font-weight:900}
+
+/* ====== 4. 家賃と場所 ====== */
+body.aud-self .ryo-facts{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+  margin:0 0 44px;
+}
+@media(min-width:740px){
+  body.aud-self .ryo-facts{
+    grid-template-columns:1.05fr .95fr;
+    gap:32px;
+    align-items:start;
+  }
+}
+body.aud-self .ryo-rent,
+body.aud-self .ryo-place{
+  background:var(--ryo-white);
+  border:1px solid var(--ryo-line);
+  border-top:3px solid var(--ryo-rule);
+}
+body.aud-self .ryo-rent .ryo-photo{
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  display:block;
+  filter:saturate(1.1) contrast(1.04);
+}
+body.aud-self .ryo-rent-inner,
+body.aud-self .ryo-place-inner{
+  padding:20px 22px 24px;
+}
+body.aud-self .ryo-rent .ryo-num{
+  font-family:"Noto Serif JP",serif;
+  font-weight:900;
+  font-size:clamp(34px,7.5vw,48px);
+  line-height:1.1;
+  letter-spacing:.01em;
+  margin:4px 0 0;
+  color:var(--ryo-ink);
+}
+body.aud-self .ryo-rent .ryo-num small{
+  font-family:"Noto Sans JP",sans-serif;
+  font-size:.38em;
+  font-weight:700;
+  margin-left:.35em;
+  color:var(--ryo-red);
+}
+body.aud-self .ryo-place-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-top:1px solid var(--ryo-line);
+}
+body.aud-self .ryo-place-list li{
+  padding:10px 0;
+  border-bottom:1px solid var(--ryo-line);
+  font-size:14.5px;
+  line-height:1.55;
+  color:var(--ryo-ink);
+}
+body.aud-self .ryo-place-list li.ryo-commute{
+  background:var(--ryo-paper-alt);
+  padding:11px 12px;
+  margin:0 -2px 4px;
+  border-left:3px solid var(--ryo-red);
+  border-bottom:0;
+  font-weight:700;
+}
+
+/* ====== 5. 部屋・建物の様子 ====== */
+body.aud-self .ryo-rooms{margin:0 0 24px}
+body.aud-self .ryo-rooms-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:22px;
+}
+@media(min-width:740px){
+  body.aud-self .ryo-rooms-grid{
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+}
+body.aud-self .ryo-rooms figure{
+  margin:0;
+  background:var(--ryo-white);
+  border:1px solid var(--ryo-line);
+}
+body.aud-self .ryo-rooms .ryo-photo{
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  display:block;
+}
+body.aud-self .ryo-rooms figcaption{
+  padding:11px 14px;
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.5;
+  color:var(--ryo-ink);
+  border-top:1px solid var(--ryo-line);
+}
+
+/* ====== 6. 企業・支援機関の方へ ====== */
+body.aud-self #partners{
+  max-width:980px;
+  margin:0 auto;
+  padding:40px 20px 36px;
+  background:transparent;
+  border-top:2px solid var(--ryo-rule);
+}
+body.aud-self #partners .en{
+  color:var(--ryo-red);
+  font-weight:700;
+  letter-spacing:.18em;
+}
+body.aud-self #partners h2{
+  font-family:"Noto Serif JP",serif;
+  font-weight:900;
+  font-size:clamp(22px,5vw,30px);
+  color:var(--ryo-ink);
+  margin:6px 0 10px;
+}
+body.aud-self #partners .lst{
+  list-style:none;
+  padding:0;
+  margin:18px 0 0;
+  border-top:1px solid var(--ryo-line);
+}
+body.aud-self #partners .lst li{
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--ryo-line);
+  border-radius:0;
+  padding:18px 0;
+  line-height:1.85;
+  color:var(--ryo-sub);
+}
+body.aud-self #partners .lst b{
+  display:block;
+  margin:0 0 6px;
+  font-size:17px;
+  color:var(--ryo-ink);
+}
+body.aud-self #partners .cta{
+  background:var(--ryo-white);
+  border:1px solid var(--ryo-line);
+  border-left:4px solid var(--ryo-red);
+  border-radius:0;
+}
+body.aud-self #partners .cta .w{background:var(--ryo-red);color:#fff;border-radius:0}
+body.aud-self #partners .cta .o{background:var(--ryo-white);color:var(--ryo-ink);border:1.5px solid var(--ryo-ink);border-radius:0}
+
+/* 関連リンク */
+body.aud-self .rel{
+  max-width:980px;
+  margin:0 auto;
+  padding:20px 20px 10px;
+}
+body.aud-self .rel .btn{
+  border-radius:0;
+  border:1.5px solid var(--ryo-ink);
+  background:var(--ryo-white);
+  color:var(--ryo-ink);
+}
+
+/* ====== 7. よくある質問 ====== */
+body.aud-self #faq.enh{
+  max-width:980px;
+  margin:0 auto;
+  padding:36px 20px 56px;
+}
+body.aud-self #faq.enh .en{color:var(--ryo-red);opacity:1;font-weight:700}
+body.aud-self #faq.enh h2{
+  font-family:"Noto Serif JP",serif;
+  font-weight:900;
   letter-spacing:.04em;
+  color:var(--ryo-ink);
+  border-bottom:2px solid var(--ryo-rule);
+  padding-bottom:12px;
+}
+body.aud-self #faq.enh details{border-bottom:1px solid var(--ryo-line)}
+body.aud-self #faq.enh summary{color:var(--ryo-ink)}
+body.aud-self #faq.enh summary:after{color:var(--ryo-red);opacity:1}
+body.aud-self #faq.enh details>div{color:var(--ryo-sub)}
+
+/* ====== 8. 見学を申し込む ====== */
+body.aud-self section.cta#contact{
+  background:var(--ryo-dark);
+  color:#fff;
+  padding:48px 20px 52px;
+  text-align:center;
+}
+body.aud-self section.cta#contact .en{
+  color:#e56b5a!important;
+  letter-spacing:.2em;
+  font-weight:700;
+}
+body.aud-self section.cta#contact h2{
+  font-family:"Noto Serif JP",serif;
+  font-weight:900;
+  color:#fff;
+  margin:8px 0 12px;
+}
+body.aud-self section.cta#contact .ryo-badge{
+  display:inline-block;
+  background:var(--ryo-red);
+  color:#fff;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.08em;
+  padding:6px 16px;
+  border-radius:0;
+  box-shadow:none;
+  margin:0 0 22px;
+}
+body.aud-self section.cta#contact .row{
+  max-width:520px;
+  margin:0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+body.aud-self section.cta#contact .row a{
+  flex:1 1 44%;
+  min-height:50px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  letter-spacing:.06em;
+  border-radius:0;
+  text-decoration:none;
+}
+body.aud-self section.cta#contact .row .o{
+  background:transparent;
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.55);
+}
+body.aud-self section.cta#contact .row .w{
+  background:var(--ryo-red);
   color:#fff;
 }
-@media (max-width:360px){
-  body.aud-self .ryo-flow-cell b{font-size:11px;}
-}
+body.aud-self section.cta#contact .row .w:hover{background:var(--ryo-red-dark)}

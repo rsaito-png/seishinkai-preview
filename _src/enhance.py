@@ -84,26 +84,68 @@ def put(o,id_,block,anchor):
     m=re.search(pat,o) or re.search(r'<footer class="gf">',o)
     return o[:m.start()]+blk+o[m.start():] if m else o+blk
 def style_ryozanpaku(o):
-    """梁山泊の本文をカードと写真の見せ方にする。文言は変えない。build 後も残す。"""
-    if 'Noto+Serif+JP' not in o:
-        o=o.replace(
-            'family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap',
-            'family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@500;700&display=swap',
-            1)
+    """梁山泊を経済誌・ビジネス特集テイスト（案2A：山城駅表紙＋平日の1日＋麻婆豆腐の食事欄）に整える。build 後も残す。"""
+    o=re.sub(
+        r'family=Inter:wght@400;500;600&family=Noto\+Sans\+JP:wght@[^"&]+(?:&family=Noto\+Serif\+JP:wght@[^"&]+)?&display=swap',
+        'family=Inter:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&display=swap',
+        o, count=1)
     if 'assets/ryozanpaku.css' not in o:
         o=re.sub(
             r'(<link rel="stylesheet" href="[^"]*assets/site\.css[^"]*">)',
-            r'\1\n<link rel="stylesheet" href="../assets/ryozanpaku.css?v=20261122i">',
+            r'\1\n<link rel="stylesheet" href="../assets/ryozanpaku.css?v=20261231b">',
             o, count=1)
-    o=re.sub(r'(assets/ryozanpaku\.css\?v=)[^"]+', r'\g<1>20261122i', o)
-    old='<section class="blk" id="what"><div class="prose old"><h3 class="oh">家賃・部屋数</h3><dl class="info" style="margin:6px 0 16px"><dt>家賃</dt><dd>家賃 月8万円（朝夕食事付き）</dd></dl><h3 class="oh">場所</h3><p style="margin:0 0 12px">三重県四日市市山城町59-4<br>三岐線 山城駅から徒歩5分<br>名古屋西ICから車で約30分<br>三岐バス「団地下」 徒歩30秒<br>マックスバリュ（7〜23時営業） 徒歩1分<br>クスリのアオキ 徒歩3分<br>ローソン 徒歩7分</p><h3 class="oh">部屋・建物の様子</h3><img class="pin" src="../img/ryozanpaku-room.jpg" alt="梁山泊の居室。6畳で、エアコンと窓があります。" loading="lazy" width="720" height="540"><p style="margin:0 0 12px">居室（6畳・クローゼット付き）</p><img class="pin" src="../img/ryozanpaku-dining.jpg" alt="梁山泊の食堂。壁際にテーブルと椅子が並んでいます。" loading="lazy" width="720" height="540"><p style="margin:0 0 12px">食堂</p><img class="pin" src="../img/ryozanpaku-exterior.jpg" alt="梁山泊の建物の外観。四日市市山城町にあります。" loading="lazy" width="720" height="540"><p style="margin:0 0 12px">建物の外観</p></div></section>'
-    new='''<section class="blk" id="what"><div class="ryo-body">
-<p class="ryo-chips"><span>受給者証不要</span><span>全国から入居可</span><span>働きながら暮らせる</span><span>障害者雇用で働く方に</span><span>就職活動の拠点にも</span></p>
+    o=re.sub(r'(assets/ryozanpaku\.css\?v=)[^"]+', r'\g<1>20261231b', o)
+
+    cover="""<section class="ryo-cover">
+<div class="ryo-masthead">
+<p class="ryo-masthead-loc">MENTAL PEER RESIDENCE ｜ 四日市市山城町</p>
+<span class="ryo-vac-tag">空室 残りわずか</span>
+</div>
+<div class="ryo-title-grid">
+<h1>梁山泊<span class="ryo-yomi">（りょうざんぱく）</span></h1>
+<div class="ryo-spec-box">
+<p class="ryo-spec-catch">障害者雇用（精神）で働く人のためのシェアハウス。朝夕食事付き。</p>
+<p class="ryo-spec-sub">似た者同士で暮らし、仕事帰りに整えます。</p>
+</div>
+</div>
+<p class="ryo-chips"><span class="ryo-chip-main">入居者3人が障害者枠で一般就労中</span><span>受給者証不要</span><span>全国から入居可</span><span>働きながら暮らせる</span></p>
+<figure class="ryo-cover-fig">
+<img src="../img/yamashiro_st.jpg" alt="三岐線・山城駅のホーム。梁山泊から徒歩5分。" width="1600" height="1000">
+<figcaption>三岐線・山城駅 徒歩5分</figcaption>
+</figure>
+<div class="ryo-cover-bar" data-track="ryozanpaku">
+<p class="ryo-cover-lead">見学・入居のご相談を受け付けています</p>
+<div class="ryo-cover-acts">
+<a class="o" href="tel:0593150697">電話</a>
+<a class="w" href="../contact/">問合せフォーム</a>
+</div>
+</div>
+</section>"""
+    o=re.sub(r'<section class="(?:hero ryo-hero|ryo-cover)">[\s\S]*?</section>', lambda _m: cover, o, count=1)
+
+    what="""<section class="blk" id="what"><div class="ryo-body">
 <section class="ryo-story" aria-labelledby="ryo-story-h">
 <h2 id="ryo-story-h">雇用されても、続かない人が多い。</h2>
+<div class="ryo-stat-grid">
 <p class="ryo-stat-num">49.3<span>%</span></p>
+<div>
 <p class="ryo-stat-label">精神障害のある人の、就職後1年の職場定着率</p>
 <p class="ryo-stat-src"><a href="https://www.nivr.jeed.go.jp/research/report/houkoku/houkoku137.html" target="_blank" rel="noopener">障害者職業総合センター「障害者の就業状況等に関する調査研究」（2017年）</a>。ハローワーク紹介・一般企業（就労継続支援A型を除く）。</p>
+</div>
+</div>
+</section>
+<section class="ryo-day" aria-labelledby="ryo-day-h">
+<p class="ryo-sec-title">WEEKDAY / 平日の1日</p>
+<h2 id="ryo-day-h">平日の1日</h2>
+<ol class="ryo-day-track">
+<li class="is-meal"><span class="step-num">01</span><b>朝食</b></li>
+<li><span class="step-num">02</span><b>出勤</b></li>
+<li><span class="step-num">03</span><b>仕事</b></li>
+<li><span class="step-num">04</span><b>帰宅</b></li>
+<li class="is-meal"><span class="step-num">05</span><b>夕食</b></li>
+<li><span class="step-num">06</span><b>休む</b></li>
+</ol>
+<p class="ryo-day-helper">家事はヘルパー<span>（居宅介護：掃除・洗濯・洗い物など）</span></p>
 <div class="ryo-flow">
 <div class="ryo-flow-row">
 <div class="ryo-flow-cell"><b>栄養豊かな<br>食事</b></div>
@@ -111,29 +153,36 @@ def style_ryozanpaku(o):
 <div class="ryo-flow-cell"><b>社会経験豊富な<br>職員からの<br>アドバイス</b></div>
 </div>
 <div class="ryo-flow-arrow" aria-hidden="true">↓</div>
-<div class="ryo-flow-result">メンタルが安定する</div>
-<div class="ryo-flow-arrow" aria-hidden="true">↓</div>
-<div class="ryo-flow-result">仕事が続く</div>
+<div class="ryo-outcome"><span>メンタルが安定する</span><span class="arr" aria-hidden="true">→</span><span>仕事が続く</span></div>
 </div>
 </section>
 <div class="ryo-facts">
 <div class="ryo-rent">
-<img class="ryo-photo" src="../img/homemeal.jpg" alt="食事の様子" width="800" height="500">
+<img class="ryo-photo" src="../img/mabo.jpg" alt="食事の様子" width="1280" height="800" loading="lazy">
 <div class="ryo-rent-inner">
 <p class="ryo-sec-title">家賃</p>
 <p class="ryo-num">月8万円<small>朝夕食事付き</small></p>
 </div>
 </div>
 <div class="ryo-place">
-<img class="ryo-photo" src="../img/yamashiro_st.jpg" alt="山城駅" width="800" height="500" loading="lazy">
 <div class="ryo-place-inner">
 <p class="ryo-sec-title">場所</p>
-<p>三重県四日市市山城町59-4<br>三岐線 山城駅から徒歩5分<br>名古屋西ICから車で約30分<br>三岐バス「団地下」 徒歩30秒<br>マックスバリュ（7〜23時営業） 徒歩1分<br>クスリのアオキ 徒歩3分<br>ローソン 徒歩7分</p>
+<ul class="ryo-place-list">
+<li class="ryo-commute">四日市駅まで約40分（電車の乗り継ぎ、または直通バス）</li>
+<li>三重県四日市市山城町59-4</li>
+<li>三岐線 山城駅から徒歩5分</li>
+<li>名古屋西ICから車で約30分</li>
+<li>三岐バス「団地下」 徒歩30秒</li>
+<li>マックスバリュ（7〜23時営業） 徒歩1分</li>
+<li>クスリのアオキ 徒歩3分</li>
+<li>ローソン 徒歩7分</li>
+</ul>
 </div>
 </div>
 </div>
 <div class="ryo-rooms">
 <p class="ryo-sec-title">部屋・建物の様子</p>
+<div class="ryo-rooms-grid">
 <figure>
 <img class="ryo-photo" src="../img/ryozanpaku-room.jpg" alt="梁山泊の居室。6畳で、エアコンと窓があります。" width="1600" height="1200" loading="lazy">
 <figcaption>居室（6畳・クローゼット付き）</figcaption>
@@ -147,72 +196,11 @@ def style_ryozanpaku(o):
 <figcaption>建物の外観</figcaption>
 </figure>
 </div>
-</div></section>'''
-    if old in o:
-        o=o.replace(old,new,1)
-    # Already-styled pages: keep the card layout, apply later copy/layout fixes.
-    o=re.sub(r'<p class="svc">メンタルピアレジデンス｜家賃 月8万円</p>\s*','',o,count=1)
-    catch='<p class="copy ryo-catch"><span class="ryo-catch-main">障害者雇用（精神）で働く人のための<span class="ryo-catch-nowrap">シェアハウス。</span></span><span class="ryo-catch-sub">朝夕食事付き。</span></p>'
-    o=re.sub(r'(<section class="hero ryo-hero">[\s\S]*?)<p class="copy(?: ryo-catch)?">[\s\S]*?</p>', r'\1'+catch, o, count=1)
-    _catch_css=(""".hero.ryo-hero .copy.ryo-catch{display:inline-block;width:fit-content;max-width:100%;margin:14px 0 0;padding:0 0 0 12px;box-sizing:border-box;background:none;border:0;border-left:2px solid #fbbf24;color:#fff;font-family:"Noto Serif JP",serif;font-weight:600;line-height:1.65;letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.92),0 2px 8px rgba(0,0,0,.78),0 0 18px rgba(0,0,0,.55)}
-.hero.ryo-hero .ryo-catch-main{display:block;font-size:clamp(16px,2.2vw,22px);font-weight:600}
-.hero.ryo-hero .ryo-catch-nowrap{white-space:nowrap}
-.hero.ryo-hero .ryo-catch-sub{display:inline-block;position:relative;margin-top:8px;padding:0 .04em .12em;font-size:clamp(15px,2vw,20px);letter-spacing:.12em;color:#fff;font-weight:600}
-.hero.ryo-hero .ryo-catch-sub::after{content:'';position:absolute;left:0;right:0;bottom:.06em;height:3px;background:#f59e0b;border-radius:1px 2px 2px 1px;transform:skewX(-10deg);opacity:.92;pointer-events:none}""")
-    if '.copy.ryo-catch{' not in o:
-        o=o.replace('.hero.ryo-hero .sub{font-size:14px;font-weight:400;color:#e2e8f0;text-shadow:0 1px 3px rgba(0,0,0,.65)}',
-                    '.hero.ryo-hero .sub{font-size:14px;font-weight:400;color:#e2e8f0;text-shadow:0 1px 3px rgba(0,0,0,.65)}\n'+_catch_css, 1)
-    short='<p>三重県四日市市山城町59-4<br>三岐線 山城駅から徒歩5分<br>名古屋西ICから車で約30分</p>'
-    long='<p>三重県四日市市山城町59-4<br>三岐線 山城駅から徒歩5分<br>名古屋西ICから車で約30分<br>三岐バス「団地下」 徒歩30秒<br>マックスバリュ（7〜23時営業） 徒歩1分<br>クスリのアオキ 徒歩3分<br>ローソン 徒歩7分</p>'
-    o=o.replace(short,long,1)
-    o=re.sub(r'\n?<div class="ryo-visit">[\s\S]*?</div>\s*','\n',o,count=1)
-    chips='<p class="ryo-chips"><span>受給者証不要</span><span>全国から入居可</span><span>働きながら暮らせる</span><span>障害者雇用で働く方に</span><span>就職活動の拠点にも</span></p>'
-    if '<p class="ryo-chips">' in o:
-        o=re.sub(r'<p class="ryo-chips">[\s\S]*?</p>',chips,o,count=1)
-    elif '<div class="ryo-body">' in o:
-        o=o.replace('<div class="ryo-body">','<div class="ryo-body">\n'+chips,1)
-    story=("""<section class="ryo-story" aria-labelledby="ryo-story-h">
-<h2 id="ryo-story-h">雇用されても、続かない人が多い。</h2>
-<p class="ryo-stat-num">49.3<span>%</span></p>
-<p class="ryo-stat-label">精神障害のある人の、就職後1年の職場定着率</p>
-<p class="ryo-stat-src"><a href="https://www.nivr.jeed.go.jp/research/report/houkoku/houkoku137.html" target="_blank" rel="noopener">障害者職業総合センター「障害者の就業状況等に関する調査研究」（2017年）</a>。ハローワーク紹介・一般企業（就労継続支援A型を除く）。</p>
-<div class="ryo-flow">
-<div class="ryo-flow-row">
-<div class="ryo-flow-cell"><b>栄養豊かな<br>食事</b></div>
-<div class="ryo-flow-cell"><b>家事の<br>サポート</b><small>居宅介護</small></div>
-<div class="ryo-flow-cell"><b>社会経験豊富な<br>職員からの<br>アドバイス</b></div>
 </div>
-<div class="ryo-flow-arrow" aria-hidden="true">↓</div>
-<div class="ryo-flow-result">メンタルが安定する</div>
-<div class="ryo-flow-arrow" aria-hidden="true">↓</div>
-<div class="ryo-flow-result">仕事が続く</div>
-</div>
-</section>""")
-    if '<section class="ryo-story"' in o:
-        o=re.sub(r'<section class="ryo-story"[\s\S]*?</section>',story,o,count=1)
-    elif '<p class="ryo-chips">' in o:
-        o=re.sub(r'(<p class="ryo-chips">[\s\S]*?</p>)',r'\1\n'+story,o,count=1)
-
-    o=re.sub(r'\n?<div class="ryo-lead-card">[\s\S]*?</div>\s*','\n',o,count=1)
-    o=re.sub(r'\n?<p class="ryo-sec-title">入居までの流れ</p>\s*<ol class="ryo-steps">[\s\S]*?</ol>\s*','\n',o,count=1)
-    if 'class="ryo-rooms"' not in o and 'class="ryo-facts"' in o:
-        rooms='''<div class="ryo-rooms">
-<p class="ryo-sec-title">部屋・建物の様子</p>
-<figure>
-<img class="ryo-photo" src="../img/ryozanpaku-room.jpg" alt="梁山泊の居室。6畳で、エアコンと窓があります。" width="1600" height="1200" loading="lazy">
-<figcaption>居室（6畳・クローゼット付き）</figcaption>
-</figure>
-<figure>
-<img class="ryo-photo" src="../img/ryozanpaku-dining.jpg" alt="梁山泊の食堂。壁際にテーブルと椅子が並んでいます。" width="1280" height="1280" loading="lazy">
-<figcaption>食堂</figcaption>
-</figure>
-<figure>
-<img class="ryo-photo" src="../img/ryozanpaku-exterior.jpg" alt="梁山泊の建物の外観。四日市市山城町にあります。" width="1280" height="1280" loading="lazy">
-<figcaption>建物の外観</figcaption>
-</figure>
-</div>
-'''
-        o=re.sub(r'(<div class="ryo-facts">[\s\S]*?</div>\s*</div>\s*</div>)\s*(</div></section>)', r'\1\n'+rooms+r'\2', o, count=1)
+</div></section>"""
+    o=re.sub(r'<section class="blk" id="what">[\s\S]*?</section>(?=<section class="blk wide" id="partners">)', lambda _m: what, o, count=1)
+    # 企業・支援機関の方へ：「3人が障害者枠で一般就労」を最初の画面の札へ移したため短くする
+    o=o.replace('現在、入居者のうち3人が障害者枠で一般就労しています。', '')
     return o
 
 def run(OUT):
