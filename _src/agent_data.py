@@ -32,7 +32,7 @@ OFFICES = [
             ('営業日・営業時間', '月曜日〜金曜日 10:00〜18:00（土日・祝日・年末年始は休み）'),
             ('サービス提供時間', '10:30〜17:30。1部 10:30〜14:30、2部 放課後〜17:00。夏休みなどの長期休みは10:30〜14:00の部と、終園後〜17:00の部の二部制'),
             ('送迎', '四日市市、菰野町、川越町、朝日町、東員町、桑名市。状況により保護者に送迎をお願いすることもある'),
-            ('空き状況（2026年12月時点）', '月曜日のみ満員。火〜金曜日は空きあり'),
+            ('空き状況（2027年1月時点）', '火・木・金 空きあり'),
         ],
     },
     {
@@ -48,7 +48,7 @@ OFFICES = [
             ('人数', '利用者5人以下の少人数制'),
             ('営業日・営業時間', '平日 11:00〜15:00（土日祝休、短時間利用可）'),
             ('送迎', '応相談'),
-            ('空き状況（2026年12月時点）', '空きあり'),
+            ('空き状況（2027年1月時点）', '火・水・木 空きあり'),
         ],
     },
     {
@@ -74,7 +74,7 @@ OFFICES = [
             ('部屋数', '5室'),
             ('家賃', '月8万円（朝夕食事付き）'),
             ('入居時の費用', '入居支度金 合計16万円'),
-            ('空き状況（2026年12月時点）', '空き2室'),
+            ('空き状況（2027年1月時点）', '空室1'),
         ],
     },
 ]
@@ -252,6 +252,36 @@ def llms_section():
               '- [サイトマップ](' + BASE + '/sitemap.xml)', '']
     return '\n'.join(lines)
 
+def visible_availability(text, path):
+    """手置きページに残る表示も、OFFICES の空き状況に合わせる。"""
+    info={o['path']:o for o in OFFICES}
+    def current(p):
+        for n,v in info[p]['props']:
+            if n.startswith('空き状況（'):
+                return n,v
+        raise RuntimeError('空き状況がありません: '+p)
+
+    if path=='leo/':
+        n,v=current(path)
+        text,count=re.subn(r'<dt>空き状況（[^<]*）</dt>(\s*)<dd>[^<]*</dd>',
+                           lambda m:'<dt>'+n+'</dt>'+m.group(1)+'<dd>'+v+'</dd>',text)
+    elif path=='chamu/':
+        n,v=current(path)
+        text,count=re.subn(
+            r'(<dd>利用者5人以下の少人数制)(?:（[0-9]{4}年[0-9]{1,2}月時点・[^<]*）|<br><!--availability-->.*?<!--/availability-->)(</dd>)',
+            lambda m:m.group(1)+'<br><!--availability-->'+n+'：'+v+'<!--/availability-->'+m.group(2),
+            text,flags=re.S)
+    elif path=='':
+        n,v=current('ryozanpaku/')
+        date=n[len('空き状況（'):-1]
+        text,count=re.subn(r'(<span class="door-name">自立支援寮 梁山泊 <span class="vac">)[^<]*(</span>)',
+                           lambda m:m.group(1)+v+'（'+date+'）'+m.group(2),text)
+    else:
+        return text
+    if count!=1:
+        raise RuntimeError('空き状況の表示箇所を確認できません: '+path+' '+str(count))
+    return text
+
 def run(out):
     for o in [{'path': ''}] + OFFICES + OTHERS:
         path = o['path']
@@ -260,7 +290,7 @@ def run(out):
             raise FileNotFoundError(fp)
         with open(fp, encoding='utf-8') as f:
             text = f.read()
-        nxt = enrich(text, path)
+        nxt = visible_availability(enrich(text, path), path)
         if nxt != text:
             with open(fp, 'w', encoding='utf-8') as f:
                 f.write(nxt)
