@@ -719,11 +719,13 @@ def patch_preserved_leo():
     fp=_o.path.join(OUT,'leo','index.html')
     html=open(fp,encoding='utf-8').read()
     orig=html
-    style='<style id="leo-extra-css">'+LEO_EXTRA_CSS+'</style>'
-    if 'id="leo-extra-css"' in html:
-        html=_re.sub(r'<style id="leo-extra-css">.*?</style>', style, html, count=1, flags=_re.S)
-    else:
-        html=html.replace('</head>', style+'</head>', 1)
+    is_tsumiki='/* managed by leo-tsumiki theme */' in html
+    if not is_tsumiki:
+        style='<style id="leo-extra-css">'+LEO_EXTRA_CSS+'</style>'
+        if 'id="leo-extra-css"' in html:
+            html=_re.sub(r'<style id="leo-extra-css">.*?</style>', style, html, count=1, flags=_re.S)
+        else:
+            html=html.replace('</head>', style+'</head>', 1)
     if 'id="leo-consult"' not in html:
         needle='<p class="leo-lead">情緒を整え、落ち着きを取り戻すことを目指します</p>'
         if needle not in html: raise SystemExit('leo consult anchor missing')
@@ -736,14 +738,15 @@ def patch_preserved_leo():
         raise SystemExit('leo main missing')
     else:
         html=html.replace('</main>', '</main>\n'+days, 1)
-    soudan=leo_soudan_html('../')
-    spat=r'<section class="leo-soudan" id="leo-soudan">[\s\S]*?</section>'
-    if _re.search(spat, html):
-        html=_re.sub(spat, soudan, html, count=1)
-    else:
-        anchor=_re.search(r'<div class="leo-sub-programs">[\s\S]*?</div>\s*', html)
-        if anchor:
-            html=html[:anchor.end()]+'\n'+soudan+'\n'+html[anchor.end():]
+    if not is_tsumiki:
+        soudan=leo_soudan_html('../')
+        spat=r'<section class="leo-soudan" id="leo-soudan">[\s\S]*?</section>'
+        if _re.search(spat, html):
+            html=_re.sub(spat, soudan, html, count=1)
+        else:
+            anchor=_re.search(r'<div class="leo-sub-programs">[\s\S]*?</div>\s*', html)
+            if anchor:
+                html=html[:anchor.end()]+'\n'+soudan+'\n'+html[anchor.end():]
     html=leo_llmo.replace_jsonld(html)
     html=html.replace('発達が気になる満1歳から18歳までが対象です。', '発達が気になる2歳から18歳までが対象です。')
     html=html.replace('対象：1歳〜18歳', '対象：2歳〜18歳')
