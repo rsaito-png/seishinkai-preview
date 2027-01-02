@@ -88,7 +88,7 @@ SVCS=[ # key,name,url,cat,line,thumb
 ('assess','発達検査','leo/assessment/','WISC-V・新版K式','特性を数値で掴み、支援に直結させます。',None),
 ('employment','雇用定着サポート','business/employment/','専任担当による職場定着','メンタル不調・発達特性のある社員に専任の担当者をつけます。',None),
 ('stress','ストレスチェック','business/stress-check/','アドラー心理学×ラインケア','実施して終わらせず、組織を変える材料にします。',None),
-('agent','エージェントコンサル','business/agent-consulting/','AIエージェント導入','データが外に出ない、福祉事業所向けのローカルAI導入を支援します。',None),
+('agent','エージェントコンサル','business/agent-consulting/','AIエージェント導入','学習に使われない法人向けAIエージェント導入を、今のPCでそのまま支援します。',None),
 ('sct','実施者養成研修','business/stress-check-training/','ストレスチェック実施者養成研修','歯科医師・看護師・精神保健福祉士・公認心理師の方のための実施者養成研修です。',None),
 ('training','研修','business/training/','児童指導員研修・合気道護身術','児童指導員研修と、合気道護身術の安全確保講習を行います。',None)]
 def _docmeta(url):
@@ -269,7 +269,7 @@ SEO={
 }
 def under_construction(path):
     """企業・支援機関（/business/）は公開準備が整うまで工事中。戻すときは False を返す。
-    実施者養成研修とAIエージェントコンサル（ローカルAI導入支援パッケージ）は公開ページとして出す。"""
+    実施者養成研修とAIエージェントコンサル（福祉事業所向け AIエージェント導入支援）は公開ページとして出す。"""
     p=(path or '').strip().strip('/')
     if p=='business/stress-check-training': return False
     if p=='business/agent-consulting': return False
@@ -338,20 +338,20 @@ def _sct_bits(fragment):
 
 
 def agent_consulting_page(d, rel, ld):
-    """AIエージェントコンサル。AI道場 雷電庵スライド資料のテイストで組む「福祉事業所向け ローカルAI導入支援パッケージ」。
+    """AIエージェントコンサル。AI道場 雷電庵スライド資料のテイストで組む「福祉事業所向け AIエージェント導入支援」。
     本文は _src/agent_consulting/main.html、専用CSSは _src/agent_consulting/page.css。画像は img/dojo/。"""
     base=os.path.join(os.path.dirname(os.path.abspath(__file__)),'agent_consulting')
     css=open(os.path.join(base,'page.css'),encoding='utf-8').read()
     main=open(os.path.join(base,'main.html'),encoding='utf-8').read()
-    title='【全国対応】福祉事業所向け ローカルAI導入支援｜AIエージェントコンサル｜星心会'
-    desc='日本全国へ出張・オンライン対応（月10社限定）。データが外に出ない福祉事業所向けローカルAI導入支援パッケージ。現役の障害福祉法人が約60業務を自動化した仕組みをそのまま導入。30万円／50万円／100万円（税別・PC別途ご用意）。補助金活用相談可。'
+    title='【全国対応】福祉事業所向け AIエージェント導入支援｜AIエージェントコンサル｜星心会'
+    desc='日本全国へ出張・オンライン対応（月10社限定）。入力データが学習に使われない法人契約のAIエージェントを、事業所の既存PCでそのまま導入。現役の障害福祉法人が約60業務を自動化した仕組みと社内ルールづくりを支援。128,000円／245,000円／498,000円（税別・月額課金なし）。補助金相談可。'
     _plain=lambda v: html.unescape(_re.sub('<[^>]+>','',v)).strip()
     _plans=[(label,_plain(name)) for label,name in _re.findall(r'<p class="pn"><span class="pl">(梅|竹|松)</span>(.*?)</p>',main,_re.S)]
     assert [label for label,_ in _plans]==['梅','竹','松']
-    _svc=dict(service_node(d,'business/agent-consulting/'),name='福祉事業所向け ローカルAI導入支援パッケージ',description=desc,
+    _svc=dict(service_node(d,'business/agent-consulting/'),name='福祉事業所向け AIエージェント導入支援',description=desc,
         areaServed={'@type':'Country','name':'日本'},
         offers=[{'@type':'Offer','name':label+' '+name,'price':price,'priceCurrency':'JPY',
-                 'description':'税別・PC別途ご用意'} for (label,name),price in zip(_plans,[300000,500000,1000000])])
+                 'description':'税別・既存PC対応・当法人への月額費用なし'} for (label,name),price in zip(_plans,[128000,245000,498000])])
     _faq_html=_re.search(r'<div class="dj-faq">(.*?)</div>',main,_re.S)
     _faq=[(_plain(q),_plain(a)) for q,a in _re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>',_faq_html.group(1) if _faq_html else '',_re.S)]
     ld=[_svc]
@@ -1810,7 +1810,7 @@ def guide(rel):
 </div>"""
 simple_page('guide/jukyushasho/','受給者証ガイド｜子ども・大人の申請窓口（四日市市・菰野町）｜星心会','福祉サービスに必要な受給者証を図解。18歳未満は通所受給者証、18歳以上は障害福祉サービス受給者証。四日市市・菰野町の窓口と流れ、星心会のどの事業所で使えるかをまとめました。','受給者証ガイド','GUIDE',guide)
 NEWS=[
-    ('2026-12-29','福祉事業所向け「ローカルAI導入支援」ページを刷新しました','agent-consulting','データが外に出ないローカルAI導入支援（AIエージェントコンサル）のページを、見やすく読みやすい配色に刷新しました。','business/agent-consulting/'),
+    ('2027-01-02','福祉事業所向け「AIエージェント導入支援」を新料金・既存PC対応に刷新しました','agent-consulting','入力データが学習に使われない法人向けAIエージェント導入支援へ刷新しました。今のPCでそのまま使えて、梅128,000円・竹245,000円・松498,000円（税別）です。','business/agent-consulting/'),
     ('2026-12-29','ストレスチェック実施者養成研修（オンライン完結）を公開しています','stress-check-training','歯科医師・看護師・精神保健福祉士・公認心理師の方を対象とした、1日1科目・オンライン完結の研修をご案内しています。','business/stress-check-training/'),
     ('2026-11-04','受給者証ガイドを公開しました','guide','児童発達支援・放課後等デイサービスを使うための通所受給者証について、四日市市・菰野町の窓口と流れをまとめたページを公開しました。','guide/jukyushasho/'),
 ]
