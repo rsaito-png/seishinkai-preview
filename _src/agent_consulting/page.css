@@ -17,7 +17,8 @@ body.dj-page .fab{display:none}
 .dj .fine{margin-top:20px;color:#9aa3b8;font-size:.9rem}
 .dj .spbr{display:none}
 
-/* hero *(url removed):relative;min-height:600px;display:flex;align-items:center;background:#00020e url(../../img/dojo/hero.jpg) right center/cover no-repeat;overflow:hidden}
+/* hero */
+.dj-hero{position:relative;min-height:600px;display:flex;align-items:center;background:#00020e url(../../img/dojo/hero.jpg) right center/cover no-repeat;overflow:hidden}
 .dj-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#00020e 0%,#00020e 42%,rgba(0,2,14,.55) 62%,rgba(0,2,14,0) 80%)}
 .dj-hero .dj-in{position:relative;width:100%;padding-top:80px;padding-bottom:80px}
 .dj-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
@@ -35,14 +36,16 @@ body.dj-page .fab{display:none}
 .dj-hero .hv-acts .dj-btn{padding:0 20px;font-size:.95rem}
 .dj-hero .hv-note{margin-top:18px;max-width:34em;color:#9aa3b8;font-size:.84rem}
 
-/* buttons *(url removed):inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font-weight:700;font-size:1rem;border-radius:12px;text-decoration:none;cursor:pointer;border:0;font-family:inherit;transition:opacity .15s}
+/* buttons */
+.dj-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font-weight:700;font-size:1rem;border-radius:12px;text-decoration:none;cursor:pointer;border:0;font-family:inherit;transition:opacity .15s}
 .dj-btn:hover{opacity:.88}
 .dj-btn-go{background:#ff5c2a;color:#fff}
 .dj-btn-sub{border:2px solid #5eead4;color:#5eead4;background:rgba(94,234,212,.06)}
 .dj-btn-tel{border:2px solid #8fa3c8;color:#f4f1ec}
 .dj-btn-sm{min-height:42px;padding:0 18px;font-size:.9rem;border-radius:10px}
 
-/* compare *(url removed):grid;grid-template-columns:1fr 1fr;max-width:980px;border-top:2px solid #2a2f45}
+/* compare */
+.dj-cmp{display:grid;grid-template-columns:1fr 1fr;max-width:980px;border-top:2px solid #2a2f45}
 .dj-cmp > div{padding:24px 32px 6px 0}
 .dj-cmp > div + div{padding-left:36px;border-left:1px solid #2a2f45}
 .dj-cmp h3{font-size:1.25rem;font-weight:800;margin-bottom:14px}
@@ -51,7 +54,8 @@ body.dj-page .fab{display:none}
 .dj-cmp svg{width:100%;max-width:400px;height:auto;display:block;margin-bottom:14px}
 .dj-cmp p{color:#dcd9d2;font-weight:700;font-size:.96rem}
 
-/* guideline callout *(url removed)px;max-width:980px;background:#081028;border:1px solid #22304d;border-left:3px solid #5eead4;border-radius:8px;padding:24px 26px}
+/* guideline callout */
+.dj-guide{margin:28px auto 0;padding:0;max-width:980px;background:#081028;border:1px solid #22304d;border-left:3px solid #5eead4;border-radius:8px;padding:24px 26px}
 .dj-guide h3{font-size:1.08rem;font-weight:800;color:#5eead4;margin-bottom:8px}
 .dj-guide-lead{color:#f4f1ec;font-size:.95rem;margin-bottom:14px}
 .dj-guide ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
@@ -59,7 +63,8 @@ body.dj-page .fab{display:none}
 .dj-guide li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:2px;background:#5eead4}
 .dj-guide-note{margin-top:12px;color:#9aa3b8;font-size:.8rem}
 
-/* practice *(url removed):relative;background:#000;overflow:hidden}
+/* practice */
+.dj-prac{position:relative;background:#000;overflow:hidden}
 .dj-prac::before{content:"";position:absolute;top:0;right:0;bottom:0;width:36%;background:url(../../img/dojo/practice.jpg) 72% 18%/cover no-repeat}
 .dj-prac::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36%;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 30%,rgba(0,0,0,0) 62%)}
 .dj-prac .dj-in{position:relative;z-index:1}
@@ -81,13 +86,15 @@ body.dj-page .fab{display:none}
 .dj-cols .c3 h3{color:#f4f1ec;border-bottom-color:#8fa3c8}
 .dj-cols li{color:#dcd9d2;line-height:1.75;font-size:.94rem}
 
-/* compact 4-step strip *(url removed):grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+/* compact 4-step strip */
+.dj-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .dj-steps li{background:#05081a;border:1px solid #2a2f45;border-radius:8px;padding:20px 18px;display:flex;flex-direction:column;gap:6px}
 .dj-steps span{font-family:"Inter",sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.14em;color:#ff5c2a}
 .dj-steps b{font-size:1.05rem;color:#f4f1ec}
 .dj-steps small{font-size:.86rem;color:#9aa3b8;line-height:1.55}
 
-/* price cards *(url removed):grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+/* price cards */
+.dj-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .dj-card{border:1px solid #2a2f45;border-top:3px solid #f4f1ec;border-radius:8px;padding:24px 22px;background:#05081a;display:flex;flex-direction:column;position:relative}
 .dj-card.ume{border-top-color:#8fa3c8}
 .dj-card.take{border-top-color:#5eead4;box-shadow:0 0 0 1px rgba(94,234,212,.25)}
@@ -115,7 +122,8 @@ body.dj-page .fab{display:none}
 .dj-sub-bar b{color:#5eead4;font-size:.96rem}
 .dj-sub-bar span{color:#dcd9d2;font-size:.9rem}
 
-/* faq *(url removed)px;border-top:1px solid #2a2f45}
+/* faq */
+.dj-faq{max-width:820px;border-top:1px solid #2a2f45}
 .dj-faq details{border-bottom:1px solid #2a2f45}
 .dj-faq summary{padding:16px 32px 16px 0;cursor:pointer;font-weight:700;list-style:none;position:relative}
 .dj-faq summary::-webkit-details-marker{display:none}
@@ -123,7 +131,8 @@ body.dj-page .fab{display:none}
 .dj-faq details[open] summary::after{content:"－"}
 .dj-faq details p{padding:0 0 16px;color:#dcd9d2;font-size:.94rem}
 
-/* download book-card + compact form *(url removed):grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;align-items:stretch}
+/* download book-card + compact form */
+.dj-dl-wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;align-items:stretch}
 .dj-book{background:linear-gradient(155deg,#0c1636 0%,#05091a 100%);border:1px solid #2a3c58;border-top:4px solid #ff5c2a;border-radius:12px;padding:30px 26px;display:flex;flex-direction:column;justify-content:center}
 .dj-book .bk-badge{display:inline-block;align-self:flex-start;background:rgba(94,234,212,.14);color:#5eead4;font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:999px;margin-bottom:16px}
 .dj-book h3{font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:900;line-height:1.4;margin-bottom:20px}
@@ -147,7 +156,8 @@ body.dj-page .fab{display:none}
 .dj-dl-form .fnote{margin-top:10px;font-size:.78rem;color:#9aa3b8}
 .dj-dl-form .fnote a{color:#5eead4}
 
-/* contact *(url removed):relative;background:#000 url(../../img/dojo/contact.jpg) left center/auto 100% no-repeat;border-top:1px solid #161a2a}
+/* contact */
+.dj-end{position:relative;background:#000 url(../../img/dojo/contact.jpg) left center/auto 100% no-repeat;border-top:1px solid #161a2a}
 .dj-end .dj-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding-top:88px;padding-bottom:88px}
 .dj-end .txt{grid-column:2}
 .dj-end p{color:#dcd9d2}
