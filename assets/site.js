@@ -169,3 +169,12 @@ function installScroll50() {
 }
 try { captureAttribution(); } catch (e) {}
 try { installScroll50(); } catch (e2) {}
+try {
+  if (!document.querySelector('script[data-seishinkai-ai]')) {
+    var aiScript = document.createElement('script');
+    aiScript.src = '/assets/ai-concierge.js?v=20270102';
+    aiScript.defer = true;
+    aiScript.setAttribute('data-seishinkai-ai', '1');
+    document.head.appendChild(aiScript);
+  }
+} catch (e3) {}
