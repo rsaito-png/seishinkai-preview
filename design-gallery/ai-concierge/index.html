@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>星心会 HP「AI案内窓口」実機テスト版（本物のAI接続済み）</title>
+<style>
+  :root {
+    --ui-bg: #111625;
+    --ui-panel: #1a2136;
+    --ui-border: rgba(255,255,255,0.12);
+    --ui-fg: #f4f1ec;
+    --ui-muted: #9aa3b8;
+    --orange: #ff5c2a;
+    --mint: #5eead4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+    background: var(--ui-bg);
+    color: var(--ui-fg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    background: #090d18;
+    border-bottom: 1px solid var(--ui-border);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+  .bar-title {
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    background: rgba(94, 234, 212, 0.16);
+    color: var(--mint);
+    border: 1px solid rgba(94, 234, 212, 0.4);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--ui-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .seg button.active {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  .stage-wrap {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding: 20px;
+    overflow: auto;
+  }
+  .stage {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    min-height: 700px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    transition: max-width .25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage.mobile {
+    max-width: 390px;
+    min-height: 760px;
+    border-radius: 32px;
+    border: 6px solid #262e47;
+  }
+
+  .mock-site {
+    flex: 1;
+    position: relative;
+    padding: 24px;
+    transition: background .25s, color .25s;
+  }
+  .stage[data-theme="top"] .mock-site {
+    background: radial-gradient(ellipse 80% 300px at 80% 90%, rgba(24,78,138,0.28), transparent 70%), #00020e;
+    color: #f4f1ec;
+  }
+  .stage[data-theme="chamu"] .mock-site {
+    background: #ddeae0;
+    color: #1f2b24;
+  }
+  .stage[data-theme="leo"] .mock-site {
+    background: #fff9ec;
+    color: #222;
+  }
+
+  .mock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid currentColor;
+    opacity: .85;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .mock-hero {
+    margin-top: 36px;
+    max-width: 580px;
+  }
+  .mock-hero small {
+    display: block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    opacity: .75;
+    margin-bottom: 10px;
+  }
+  .mock-hero h1 {
+    font-size: clamp(24px, 4vw, 40px);
+    line-height: 1.28;
+    font-weight: 900;
+    margin-bottom: 14px;
+  }
+  .mock-hero p {
+    font-size: 15px;
+    line-height: 1.75;
+    opacity: .84;
+  }
+  .hint-box {
+    margin-top: 24px;
+    max-width: 560px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(94, 234, 212, 0.12);
+    border: 1px dashed rgba(94, 234, 212, 0.5);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .stage[data-theme="chamu"] .hint-box,
+  .stage[data-theme="leo"] .hint-box {
+    background: rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 23, 42, 0.25);
+  }
+
+  /* ===== AI Concierge Widget ===== */
+  .sk-fab {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(94, 234, 212, 0.55);
+    background: #0c1224;
+    color: #f4f1ec;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .sk-fab:hover { transform: translateY(-2px); }
+  .sk-fab-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5c2a;
+    animation: sk-pulse 2.2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes sk-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 92, 42, 0.65); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 92, 42, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 92, 42, 0); }
+  }
+
+  .sk-panel {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 400px;
+    height: 620px;
+    max-height: calc(100% - 36px);
+    z-index: 50;
+    background: #0d1326;
+    color: #f4f1ec;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sk-panel.hidden { display: none; }
+  .stage.mobile .sk-panel {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 88%;
+    max-height: 88%;
+    border-radius: 20px 20px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .sk-head {
+    padding: 13px 16px;
+    background: #131b33;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .sk-head-title {
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sk-head-sub {
+    font-size: 11.5px;
+    color: #9aa3b8;
+    margin-top: 2px;
+  }
+  .sk-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sk-reset, .sk-close {
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: transparent;
+    color: #dcd9d2;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 0 9px;
+  }
+  .sk-close { width: 32px; padding: 0; font-size: 18px; }
+  .sk-reset:hover, .sk-close:hover { background: rgba(255,255,255,0.08); }
+
+  .sk-notice {
+    padding: 8px 14px;
+    background: rgba(255, 92, 42, 0.12);
+    border-bottom: 1px solid rgba(255, 92, 42, 0.25);
+    font-size: 11.5px;
+    color: #ffd7ca;
+    line-height: 1.45;
+    flex-shrink: 0;
+  }
+
+  .sk-msgs {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sk-msg {
+    max-width: 88%;
+    padding: 11px 13px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .sk-msg.ai {
+    align-self: flex-start;
+    background: #18223d;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-bottom-left-radius: 4px;
+  }
+  .sk-msg.user {
+    align-self: flex-end;
+    background: #ff5c2a;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .sk-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .sk-chip {
+    border: 1px solid rgba(94, 234, 212, 0.4);
+    background: rgba(94, 234, 212, 0.08);
+    color: #d7fbf5;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .sk-chip:hover { background: rgba(94, 234, 212, 0.2); }
+
+  .sk-card {
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: #0d1326;
+    border: 1px solid rgba(94, 234, 212, 0.32);
+  }
+  .sk-card-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #5eead4;
+    margin-bottom: 3px;
+  }
+  .sk-card-desc {
+    font-size: 12px;
+    color: #dcd9d2;
+    margin-bottom: 9px;
+  }
+  .sk-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sk-btn-link, .sk-btn-handoff {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 0;
+    font-family: inherit;
+  }
+  .sk-btn-link { background: rgba(255,255,255,0.1); color: #f4f1ec; }
+  .sk-btn-handoff { background: #ff5c2a; color: #fff; }
+
+  .sk-voice-status {
+    padding: 6px 14px;
+    background: rgba(255, 92, 42, 0.18);
+    color: #ffbfa8;
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .sk-voice-status.on { display: flex; }
+
+  .sk-input-bar {
+    padding: 10px 12px;
+    background: #131b33;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .sk-mic {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    background: rgba(94, 234, 212, 0.1);
+    color: #5eead4;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .sk-mic.listening {
+    background: #ff5c2a;
+    border-color: #ff5c2a;
+    color: #fff;
+    animation: sk-pulse 1.2s infinite;
+  }
+  .sk-textarea {
+    flex: 1;
+    min-height: 42px;
+    max-height: 100px;
+    resize: none;
+    border-radius: 11px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: #0a1020;
+    color: #f4f1ec;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    line-height: 1.4;
+  }
+  .sk-textarea:focus { outline: 2px solid #5eead4; border-color: transparent; }
+  .sk-send {
+    height: 42px;
+    padding: 0 14px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    border: 0;
+    background: #ff5c2a;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sk-send:disabled { opacity: .45; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-title">
+    星心会 HP「AI案内窓口」実機テスト版
+    <span class="badge">本物のAIに接続済み</span>
+  </div>
+  <div class="controls">
+    <div class="seg" id="view-seg">
+      <button type="button" class="active" data-view="pc">PC表示</button>
+      <button type="button" data-view="mobile">スマホ表示（390px）</button>
+    </div>
+    <div class="seg" id="theme-seg">
+      <button type="button" class="active" data-theme="top">トップ風（ダーク）</button>
+      <button type="button" data-theme="chamu">茶夢風（若草）</button>
+      <button type="button" data-theme="leo">レオ風（明色）</button>
+    </div>
+  </div>
+</div>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage" data-theme="top">
+    <div class="mock-site">
+      <div class="mock-header">
+        <span>一般社団法人 心理社会的リハビリテーション・星心会</span>
+        <span>問合せフォーム</span>
+      </div>
+      <div class="mock-hero">
+        <small>星心会｜実機テスト画面（本番HP未反映）</small>
+        <h1>環境調整という、<br>メンタルヘルスケア。</h1>
+        <p>Supabase の <code>site-ai-concierge</code> 経由で本物のAIにつながっています。前の会話の文脈を踏まえた自由な質問や、マイクボタンでの音声入力をお試しください。</p>
+      </div>
+      <div class="hint-box">
+        <strong>試し方（文脈の連続質問テスト）：</strong><br>
+        1. 「働きながら暮らせる住まい（梁山泊）」を押す<br>
+        2. 続けて <strong>「どんな人が住んでるの」「食事はあるの？」「見学したい」</strong> と自由に聞く<br>
+        3. 「リセット」で別の事業（レオ・茶夢・金斗雲・AIコンサル等）も試せます
+      </div>
+    </div>
+
+    <button type="button" class="sk-fab" id="sk-fab" aria-label="AIに聞いてみる">
+      <span class="sk-fab-dot" aria-hidden="true"></span>
+      <span>AIに聞いてみる</span>
+    </button>
+
+    <section class="sk-panel hidden" id="sk-panel" aria-label="星心会 AI案内窓口">
+      <div class="sk-head">
+        <div>
+          <div class="sk-head-title">
+            <span class="sk-fab-dot" aria-hidden="true"></span>
+            星心会 AI案内窓口
+          </div>
+          <div class="sk-head-sub">話す・打つだけで、合う窓口をご案内します</div>
+        </div>
+        <div class="sk-head-actions">
+          <button type="button" class="sk-reset" id="sk-reset" title="会話を最初からやり直す">リセット</button>
+          <button type="button" class="sk-close" id="sk-close" aria-label="閉じる">×</button>
+        </div>
+      </div>
+
+      <div class="sk-notice">
+        ※ お名前・住所・詳しい病歴などの個人情報は入力せずにご相談ください。
+      </div>
+
+      <div class="sk-msgs" id="sk-msgs"></div>
+
+      <div class="sk-voice-status" id="sk-voice-status">
+        <span class="sk-fab-dot" aria-hidden="true"></span>
+        <span>お話しください…</span>
+      </div>
+
+      <div class="sk-input-bar">
+        <button type="button" class="sk-mic" id="sk-mic" title="マイクで音声入力" aria-label="マイクで音声入力">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </button>
+        <textarea class="sk-textarea" id="sk-input" rows="1" placeholder="ご用件を入力、またはマイクで話す"></textarea>
+        <button type="button" class="sk-send" id="sk-send">送信</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  const ENDPOINT = 'https://zvrardoyxocmqhvyddnf.supabase.co/functions/v1/site-ai-concierge';
+  const stage = document.getElementById('stage');
+
+  document.getElementById('view-seg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#view-seg button').forEach(x => x.classList.toggle('active', x === b));
+    stage.classList.toggle('mobile', b.dataset.view === 'mobile');
+  });
+  document.getElementById('theme-seg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#theme-seg button').forEach(x => x.classList.toggle('active', x === b));
+    stage.dataset.theme = b.dataset.theme;
+  });
+
+  const fab = document.getElementById('sk-fab');
+  const panel = document.getElementById('sk-panel');
+  const closeBtn = document.getElementById('sk-close');
+  const resetBtn = document.getElementById('sk-reset');
+  const msgs = document.getElementById('sk-msgs');
+  const input = document.getElementById('sk-input');
+  const sendBtn = document.getElementById('sk-send');
+  const micBtn = document.getElementById('sk-mic');
+  const voiceStatus = document.getElementById('sk-voice-status');
+
+  let sessionId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+  let history = [];
+  let busy = false;
+
+  function scrollBottom() {
+    requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; });
+  }
+
+  function addMessage(role, text, card) {
+    const div = document.createElement('div');
+    div.className = 'sk-msg ' + role;
+    div.textContent = text;
+    if (card && card.title) {
+      const c = document.createElement('div');
+      c.className = 'sk-card';
+      const t = document.createElement('div'); t.className = 'sk-card-title'; t.textContent = card.title; c.appendChild(t);
+      if (card.desc) { const d = document.createElement('div'); d.className = 'sk-card-desc'; d.textContent = card.desc; c.appendChild(d); }
+      const acts = document.createElement('div'); acts.className = 'sk-card-actions';
+      const detailUrl = (card.path && /^\/[a-zA-Z0-9/_-]+$/.test(card.path))
+        ? ('https://psr-seishinkai.org' + card.path)
+        : (card.url && /^https:\/\/(psr-seishinkai\.org|training\.psr-seishinkai\.org)\//.test(card.url) ? card.url : '');
+      if (detailUrl) {
+        const a = document.createElement('a');
+        a.className = 'sk-btn-link';
+        a.href = detailUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = '詳細ページを見る →';
+        acts.appendChild(a);
+      }
+      const hb = document.createElement('button');
+      hb.type = 'button';
+      hb.className = 'sk-btn-handoff';
+      hb.textContent = 'この内容で問合せフォームへ進む';
+      hb.addEventListener('click', () => {
+        const summary = history.slice(-6).map(h => (h.role === 'user' ? '【相談】' : '【案内】') + h.text).join('\n');
+        const contactUrl = 'https://psr-seishinkai.org/contact/' + (card.service ? ('?service=' + encodeURIComponent(card.service)) : '');
+        alert('【引き継ぎ確認】\n本番では以下の会話要約を自動引き継ぎして問合せフォーム（' + contactUrl + '）へ進みます。\n\n' + summary.slice(0, 400));
+      });
+      acts.appendChild(hb);
+      c.appendChild(acts);
+      div.appendChild(c);
+    }
+    msgs.appendChild(div);
+    scrollBottom();
+    return div;
+  }
+
+  function renderWelcome() {
+    msgs.innerHTML = '';
+    history = [];
+    addMessage('ai', 'こんにちは。星心会のAI案内窓口です。\nご用件をそのままお話しいただくか、入力してください。どの事業が合うか迷っている段階でも大丈夫です。');
+    const chips = document.createElement('div');
+    chips.className = 'sk-chips';
+    [
+      '子どもの発達・放課後デイ（レオ）',
+      '家族の居場所・訪問支援（茶夢・金斗雲）',
+      '働きながら暮らせる住まい（梁山泊）',
+      '福祉事業所向け AI導入相談'
+    ].forEach(label => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sk-chip';
+      b.textContent = label;
+      b.addEventListener('click', () => send(label));
+      chips.appendChild(b);
+    });
+    msgs.appendChild(chips);
+    scrollBottom();
+  }
+
+  async function send(raw) {
+    const text = String(raw || '').trim();
+    if (!text || busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    input.value = '';
+    history.push({ role: 'user', text });
+    addMessage('user', text);
+    const thinking = addMessage('ai', '確認しています…');
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          session_id: sessionId,
+          page_path: '/preview',
+          messages: history.slice(-10)
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      thinking.remove();
+      if (!res.ok || !data.reply) {
+        addMessage('ai', '応答を取得できませんでした（' + (data.error || res.status) + '）。少し時間をおいてお試しください。');
+      } else {
+        history.push({ role: 'ai', text: data.reply });
+        addMessage('ai', data.reply, data.card || null);
+      }
+    } catch (err) {
+      thinking.remove();
+      addMessage('ai', '通信エラーが発生しました。ネット接続をご確認のうえ、もう一度お試しください。');
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  fab.addEventListener('click', () => {
+    panel.classList.remove('hidden');
+    fab.style.display = 'none';
+    if (!msgs.children.length) renderWelcome();
+    input.focus();
+  });
+  closeBtn.addEventListener('click', () => {
+    panel.classList.add('hidden');
+    fab.style.display = 'inline-flex';
+  });
+  resetBtn.addEventListener('click', () => {
+    sessionId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+    renderWelcome();
+    input.focus();
+  });
+  sendBtn.addEventListener('click', () => send(input.value));
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input.value); }
+  });
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recog = null, listening = false;
+  if (SR) {
+    recog = new SR();
+    recog.lang = 'ja-JP';
+    recog.interimResults = true;
+    recog.continuous = false;
+    recog.onstart = () => { listening = true; micBtn.classList.add('listening'); voiceStatus.classList.add('on'); };
+    recog.onresult = e => {
+      let t = '';
+      for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      input.value = t;
+    };
+    recog.onend = () => { listening = false; micBtn.classList.remove('listening'); voiceStatus.classList.remove('on'); input.focus(); };
+    recog.onerror = () => { listening = false; micBtn.classList.remove('listening'); voiceStatus.classList.remove('on'); };
+  }
+  micBtn.addEventListener('click', () => {
+    if (!recog) { alert('お使いのブラウザは音声入力に対応していません。テキストでご入力ください。'); return; }
+    if (listening) recog.stop();
+    else { try { recog.start(); } catch (_) {} }
+  });
+
+  fab.click();
+})();
+</script>
+</body>
+</html>
